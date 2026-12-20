@@ -142,6 +142,8 @@ def inline(text):
     text = re.sub(r"`([^`]+)`", lambda m: hold(f"<code>{html.escape(m[1])}</code>"), text)
     def link(m):
         label, target = m[1], m[2]
+        if target.startswith("http://127.0.0.1"):
+            return label  # Only means something on the reader's own computer.
         name, _, anchor = target.partition("#")
         if not name.startswith("http") and name:
             name = name.removeprefix("guides/").removeprefix("./")
