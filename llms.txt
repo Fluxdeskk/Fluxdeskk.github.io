@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Features](https://fluxdeskk.github.io/features/): Everything in FluxDesk: exact text, several monitors, virtual screens, file transfer, chat, microphones, recording, saved computers and Wake-on-LAN.
+- [Features](https://fluxdeskk.github.io/features/): Everything in FluxDesk: exact text, virtual screens, file transfer, gamepads, pens, HDR, privacy mode, chat, recording and access before sign-in.
 - [Download](https://fluxdeskk.github.io/download/): Get the free FluxDesk remote desktop app for Windows, macOS or Linux. See which package fits your computer, or build it from source in a few commands.
 - [Speed](https://fluxdeskk.github.io/performance/): Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.
 - [Security](https://fluxdeskk.github.io/security/): How FluxDesk protects a session: end-to-end encryption, one-time links, a six-digit check, your approval, and control that stays off until you allow it.

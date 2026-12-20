@@ -1,7 +1,7 @@
 {
   "path": "features/", "crumb": "Features",
   "title": "Features: Screen Sharing, Control and Files | FluxDesk",
-  "description": "Everything in FluxDesk: exact text, several monitors, virtual screens, file transfer, chat, microphones, recording, saved computers and Wake-on-LAN.",
+  "description": "Everything in FluxDesk: exact text, virtual screens, file transfer, gamepads, pens, HDR, privacy mode, chat, recording and access before sign-in.",
   "share": "fluxdesk-session-1600.jpg"
 }
 ---
@@ -18,7 +18,7 @@
   <section class="group split" id="screens"><div class="sticky"><h2>Screens</h2><p>See the other computer as it is.</p></div><div class="facts">
     <div><h3>{{icon eye}}Exact text</h3><p>Text and buttons arrive pixel for pixel, not as compressed video.</p></div>
     <div><h3>{{icon screens}}Several monitors</h3><p>Each display gets its own window. Tile them, spread them out or hide some.</p></div>
-    <div><h3>{{icon addscreen}}Virtual screens</h3><p>Add a display the other computer doesn’t have. It disappears when you disconnect.</p></div>
+    <div><h3>{{icon addscreen}}Virtual screens</h3><p>Add up to four displays the other computer doesn’t have. They disappear when you disconnect.</p></div>
     <div><h3>{{icon bolt}}Video mode</h3><p>Switch to hardware video for films and fast motion, with a frame limit of up to 120.</p></div>
     <div><h3>{{icon screen}}High resolution</h3><p>Up to 5120 × 2880 for each screen. Fit, fill or view actual pixels.</p></div>
     <div><h3>{{icon gauge}}Live performance</h3><p>One shortcut shows the route, the delay and the frame rate.</p></div>
@@ -31,6 +31,15 @@
     <div><h3>{{icon users}}Up to three viewers</h3><p>Invite two more people, choose who may control, and hand the session over.</p></div>
     <div><h3>{{icon list}}Many computers at once</h3><p>Open several sessions, or type once and have every computer follow.</p></div>
     <div><h3>{{icon clock}}Limits you set</h3><p>End a session after a set time, or when nobody is using it.</p></div>
+    <div><h3>{{icon hide}}Privacy mode</h3><p>Darken a Windows PC’s screens and block its keyboard and mouse while you work.</p></div>
+    <div><h3>{{icon shield}}Administrator prompts</h3><p>With access before sign-in, your own devices can answer them too.</p></div>
+  </div></section>
+
+  <section class="group split" id="play"><div class="sticky"><h2>Play and draw</h2><p>New in 1.0.0. Both computers need this version.</p></div><div class="facts">
+    <div><h3>{{icon gamepad}}Gamepads</h3><p>Up to four, with vibration. The shared computer runs Windows or Linux.</p></div>
+    <div><h3>{{icon cursor}}Mouse in games</h3><p>When a game turns its view with the mouse, FluxDesk follows. Ctrl+Alt+G lets go.</p></div>
+    <div><h3>{{icon pen}}Pens</h3><p>Pressure, tilt and the eraser reach drawing programs on a Windows PC.</p></div>
+    <div><h3>{{icon sun}}HDR and 10-bit color</h3><p>A Windows HDR desktop keeps its colors. Needs the Full edition and a recent graphics card.</p></div>
   </div></section>
 
   <section class="group split" id="files"><div class="sticky"><h2>Files and clipboard</h2><p>Move things between computers.</p></div><div class="facts">
@@ -58,6 +67,8 @@
     <div><h3>{{icon clock}}Start with your computer</h3><p>Open FluxDesk when you sign in and keep it in the tray.</p></div>
     <div><h3>{{icon search}}Find anything</h3><p>Ctrl+K searches tools, settings, computers and recordings on your own device.</p></div>
     <div><h3>{{icon home}}No internet needed</h3><p>Choose Same network only and a session never leaves your network.</p></div>
+    <div><h3>{{icon enter}}Before sign-in</h3><p>Reach a Windows PC after a restart, at its sign-in screen or while it is locked.</p></div>
+    <div><h3>{{icon again}}Reconnects by itself</h3><p>After a restart or a lost connection, FluxDesk keeps trying a saved computer for 15 minutes.</p></div>
   </div></section>
 
   <section class="group split" id="shortcuts"><div class="sticky"><h2>Shortcuts</h2><p>On a Mac, use Command and Option.</p></div>
@@ -67,9 +78,12 @@
       <tr><th scope="row">Ctrl+Alt+0</th><td>Show every display side by side</td></tr>
       <tr><th scope="row">Ctrl+Alt+F</th><td>Send a file</td></tr>
       <tr><th scope="row">Ctrl+Alt+S</th><td>Show live performance</td></tr>
+      <tr><th scope="row">Ctrl+Alt+G</th><td>Hold or release the mouse in a game</td></tr>
       <tr><th scope="row">F11</th><td>Full screen</td></tr>
     </tbody></table></div>
   </section>
+
+  <section class="group"><p class="note"><b>The newest parts still need more testing.</b> Access before sign-in, privacy mode, gamepads, pens and HDR work in our tests on one Windows PC. A full restart, a real HDR monitor and other computers are still to be checked. <a href="{{repo issues}}">Tell us how it goes on yours</a>.</p></section>
 
   <section class="group"><div class="cards">
     <a class="card" href="{{url security/}}">{{icon shield}}<b>Security</b><span>How sessions are protected, and what that does not cover.</span></a>
