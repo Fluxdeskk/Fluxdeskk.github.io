@@ -19,6 +19,8 @@ python src/build.py --serve    # write them and open http://localhost:8000/
 | The guides | `guides` in the [FluxDesk repository](https://github.com/Fluxdeskk/FluxDesk), checked out beside this one as `fluxdesk` |
 | Pictures | `src/images.py` |
 
+Keep `google936b79356f4045f2.html`. It proves to Google Search Console who owns the site, and deleting it ends that access.
+
 The build stops if a link, picture, title or description is broken or missing. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`, and dates a page only when its words change.
 
 ## After a FluxDesk release
