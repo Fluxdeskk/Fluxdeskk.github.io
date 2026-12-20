@@ -1,0 +1,22 @@
+{
+  "base": "https://fluxdeskk.github.io/",
+  "repository": "https://github.com/Fluxdeskk/FluxDesk",
+  "organization": "https://github.com/Fluxdeskk",
+  "google_verification": "",
+  "navigation": [["features/", "Features"], ["performance/", "Speed"], ["security/", "Security"], ["teams/", "Teams"], ["compare/", "Compare"], ["guides/", "Guides"]],
+  "order": ["", "features/", "download/", "performance/", "security/", "teams/", "compare/", "guides/", "guides/desktop/", "guides/teams/", "guides/install/"],
+  "guides": [
+    {"source": "desktop.md", "path": "guides/desktop/", "crumb": "Desktop guide", "heading": "Desktop guide",
+     "title": "Desktop Guide: Connect, Control and Share | FluxDesk",
+     "description": "How to share a screen, control another computer, send files, add a virtual screen and connect again later with the FluxDesk remote desktop app.",
+     "lead": "Share a screen, control another computer, and everything in between."},
+    {"source": "teams.md", "path": "guides/teams/", "crumb": "Teams guide", "heading": "Teams guide",
+     "title": "Teams Guide: Set Up Your Own Server | FluxDesk",
+     "description": "Set up the self-hosted FluxDesk Teams server: members, roles, policies, sign-in, browser viewing, support requests, webhooks and the API.",
+     "lead": "Run a workspace for your team on your own server."},
+    {"source": "distribution.md", "path": "guides/install/", "crumb": "Install and build", "heading": "Install and build",
+     "title": "Install and Build on Windows, macOS and Linux | FluxDesk",
+     "description": "FluxDesk packages for Windows, macOS, Linux and Flatpak, the permissions each system needs, and how to build every package from source.",
+     "lead": "Packages, system permissions and building from source."}
+  ]
+}

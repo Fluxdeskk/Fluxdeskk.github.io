@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="{{index}}">
+<script>{let t;try{t=localStorage.theme}catch{}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}</script>
+<link rel="preload" href="{{url assets/instrument-sans.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css}}">
+<link rel="icon" href="{{url favicon.ico}}" sizes="48x48">
+<link rel="icon" href="{{url assets/favicon-192.png}}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{url assets/apple-touch-icon.png}}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FluxDesk">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{shareurl}}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+{{verify}}
+{{schema}}
+<script src="{{js}}" defer></script>
+</head>
+<body{{bodyclass}}>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{url /}}" aria-label="FluxDesk home">{{part logo}}</a>
+    <nav aria-label="Main">{{navigation}}</nav>
+    <div class="tools">
+      <button class="tool" id="theme" type="button" aria-label="Switch between light and dark">{{icon moon}}{{icon sun}}</button>
+      <a class="tool" href="{{repo}}" aria-label="FluxDesk source code on GitHub">{{icon github}}</a>
+      <a class="btn small" href="{{url download/}}">Download</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+{{main}}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="logo" href="{{url /}}" aria-label="FluxDesk home">{{part logo}}</a>
+      <p>Free, open-source remote desktop for Windows, macOS and Linux.</p>
+    </div>
+    <nav aria-label="Product"><p>Product</p><a href="{{url features/}}">Features</a><a href="{{url download/}}">Download</a><a href="{{url performance/}}">Speed</a><a href="{{url security/}}">Security</a></nav>
+    <nav aria-label="Learn"><p>Learn</p><a href="{{url guides/desktop/}}">Desktop guide</a><a href="{{url guides/teams/}}">Teams guide</a><a href="{{url guides/install/}}">Install and build</a><a href="{{url compare/}}">Compare tools</a></nav>
+    <nav aria-label="Project"><p>Project</p><a href="{{repo}}">Source code</a><a href="{{repo releases}}">Releases</a><a href="{{repo issues}}">Report a problem</a><a href="{{repo blob/main/LICENSE}}">License</a></nav>
+    <p class="legal">© 2026 <a href="{{repo graphs/contributors}}">The FluxDesk authors</a>. Free software under AGPL 3.0. This site has no cookies and no trackers. TeamViewer, AnyDesk, Parsec and RustDesk are trademarks of their owners, who are not affiliated with FluxDesk.</p>
+  </div>
+</footer>
+</body>
+</html>

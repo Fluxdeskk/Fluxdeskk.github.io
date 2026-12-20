@@ -1,0 +1,64 @@
+{
+  "path": "download/", "crumb": "Download",
+  "title": "Download FluxDesk for Windows, macOS and Linux",
+  "description": "Get the free FluxDesk remote desktop app for Windows, macOS or Linux. See which package fits your computer, or build it from source in a few commands.",
+  "share": "fluxdesk-day-and-night-1600.jpg"
+}
+---
+<div class="wrap page-head">{{crumbs}}
+  <h1>Download FluxDesk</h1>
+  <p class="lead">Free for home and work. Install it on both computers.</p>
+</div>
+<div class="wrap">
+  {{release note}}
+  <div class="platforms">
+    <section class="platform"><p class="tag">Tested the most</p><h2>Windows</h2>
+      <dl><div><dt>Works on</dt><dd>Windows 10 version 2004 or newer, Windows 11</dd></div><div><dt>Processors</dt><dd>x64 and ARM64</dd></div><div><dt>Packages</dt><dd>ZIP to unpack and run, or MSIX</dd></div></dl>
+      {{release windows}}</section>
+    <section class="platform"><p class="tag early">Preview</p><h2>macOS</h2>
+      <dl><div><dt>Works on</dt><dd>macOS 13 or newer</dd></div><div><dt>Processors</dt><dd>Apple silicon and Intel</dd></div><div><dt>Packages</dt><dd>ZIP with the app inside</dd></div></dl>
+      {{release macos}}</section>
+    <section class="platform"><p class="tag early">Preview</p><h2>Linux</h2>
+      <dl><div><dt>Works on</dt><dd>X11 desktops. View only on Wayland</dd></div><div><dt>Processors</dt><dd>x86_64 and ARM64</dd></div><div><dt>Packages</dt><dd>Flatpak or tarball</dd></div></dl>
+      {{release linux}}</section>
+  </div>
+  <p class="stamp">Every package and its checksum is listed on the <a href="{{repo releases}}">releases page on GitHub</a>.</p>
+
+  <section class="section"><div class="split">
+    <div class="sticky"><h2>Full or Lite?</h2><p>They can connect to each other. Choose Lite for an older or smaller computer.</p></div>
+    <div class="table" tabindex="0" role="region" aria-label="Full and Lite compared"><table><thead><tr><th scope="col"><span class="vh">What you get</span></th><th scope="col">Full</th><th scope="col">Lite</th></tr></thead><tbody>
+      <tr><th scope="row">Exact text, control, files, sound</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Hardware video for films and fast motion</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Windows download</th><td>About 70 MB</td><td>About 25 MB</td></tr>
+    </tbody></table></div>
+  </div></section>
+
+  <section class="group split" id="build"><div class="sticky"><h2>Build it yourself</h2><p>The scripts build, test and package the app. <a class="more" href="{{url guides/install/}}">What each system needs {{icon arrow}}</a></p></div><div class="stack">
+    <div><h3 style="margin-bottom:12px">Get the code</h3>{{command git clone https://github.com/Fluxdeskk/FluxDesk.git
+cd FluxDesk}}</div>
+    <div><h3 style="margin-bottom:12px">Windows</h3>{{command powershell -NoProfile -File packaging/windows.ps1}}</div>
+    <div><h3 style="margin-bottom:12px">macOS</h3>{{command brew install cmake qt openssl@3 ffmpeg
+bash packaging/mac.sh}}</div>
+    <div><h3 style="margin-bottom:12px">Linux</h3>{{command bash packaging/linux.sh}}</div>
+  </div></section>
+
+  <section class="group split" id="changes"><div class="sticky"><h2>What it changes on your computer</h2><p>Very little, and only when you ask.</p></div><div class="facts">
+    <div><h3>{{icon folder}}It runs from its folder</h3><p>The ZIP needs no installer and no administrator. Your settings stay in your own account.</p></div>
+    <div><h3>{{icon clock}}Starting at sign-in</h3><p>Off until you turn it on in Settings.</p></div>
+    <div><h3>{{icon addscreen}}Virtual screens on Windows</h3><p>The first one adds a signed display driver and a scheduled task. Windows asks an administrator before that.</p></div>
+    <div><h3>{{icon check}}Removing it</h3><p>Switch off both options under Settings, Startup and sign-in. Quit FluxDesk and delete its folder. Windows keeps the display driver.</p></div>
+    <div><h3>{{icon shield}}A warning on first start</h3><p>The packages are not signed by a known publisher yet, so Windows or macOS may warn you.</p></div>
+    <div><h3>{{icon lock}}Check your download</h3><p>Compare the SHA-256 checksum on the releases page with your file.</p></div>
+  </div></section>
+
+  <section class="group split"><div class="sticky"><h2>Check a file</h2><p>The result should match the releases page.</p></div><div class="stack">
+    <div><h3 style="margin-bottom:12px">Windows</h3>{{command Get-FileHash .\FluxDesk-win64.zip}}</div>
+    <div><h3 style="margin-bottom:12px">macOS and Linux</h3>{{command shasum -a 256 FluxDesk-*}}</div>
+  </div></section>
+
+  <section class="group"><div class="cards">
+    <a class="card" href="{{repo}}">{{icon code}}<b>Source code</b><span>Read it, change it and report problems on GitHub.</span></a>
+    <a class="card" href="{{url teams/}}">{{icon server}}<b>Team server</b><span>It comes with the source and runs on Python.</span></a>
+    <a class="card" href="{{repo blob/main/LICENSE}}">{{icon file}}<b>License</b><span>AGPL 3.0. Free to use anywhere, shared under the same terms.</span></a>
+  </div></section>
+</div>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed: Remote Desktop on a Slow Connection | FluxDesk</title>
+<meta name="description" content="Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.">
+<link rel="canonical" href="https://fluxdeskk.github.io/performance/">
+<meta name="robots" content="max-image-preview:large">
+<script>{let t;try{t=localStorage.theme}catch{}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}</script>
+<link rel="preload" href="/assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.bcb3f087.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FluxDesk">
+<meta property="og:title" content="Speed: Remote Desktop on a Slow Connection | FluxDesk">
+<meta property="og:description" content="Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.">
+<meta property="og:url" content="https://fluxdeskk.github.io/performance/">
+<meta property="og:image" content="https://fluxdeskk.github.io/assets/img/fluxdesk-session-1600.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://fluxdeskk.github.io/performance/","url":"https://fluxdeskk.github.io/performance/","name":"Speed: Remote Desktop on a Slow Connection | FluxDesk","description":"Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.","inLanguage":"en","isPartOf":{"@id":"https://fluxdeskk.github.io/#website"},"primaryImageOfPage":"https://fluxdeskk.github.io/assets/img/fluxdesk-session-1600.jpg","dateModified":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fluxdeskk.github.io/"},{"@type":"ListItem","position":2,"name":"Speed"}]}]}</script>
+<script src="/assets/site.32d34b9a.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="FluxDesk home"><svg viewBox="0 0 448 96" aria-hidden="true"><path d="M0 0H48A48 48 0 0 1 88.976 23H25V30H57V52.5H25V96H0Z"/><path class="rest" d="M64 30H92.497A48 48 0 0 1 48 96H32V59.5H64Z"/><path transform="translate(121 76)" d="M0 0V-56H38.73V-47.52H10.89V-30.64H36.87V-22.17H10.89V0ZM44.88 0V-56H55.46V0ZM76.53 0.78Q72.41 0.78 69.42 -1.01Q66.42 -2.8 64.83 -5.83Q63.23 -8.87 63.23 -12.68V-39.67H73.81V-14.78Q73.81 -11.28 75.56 -9.53Q77.31 -7.78 80.5 -7.78Q83.38 -7.78 85.56 -9.1Q87.73 -10.42 89.06 -12.83Q90.38 -15.24 90.38 -18.36V-39.67H100.96V0H90.61V-7.31Q88.74 -4.04 85.63 -1.87Q81.82 0.78 76.53 0.78ZM134.56 0 125.38 -13.38 115.73 0H104.22L120.17 -20.77L105.86 -39.67H117.76L125.84 -27.77L134.24 -39.67H145.83L131.13 -20.38L146.46 0ZM151.12 0V-56H172.04Q181.38 -56 188.26 -52.62Q195.14 -49.23 198.96 -42.97Q202.77 -36.71 202.77 -28.16Q202.77 -19.6 198.92 -13.26Q195.07 -6.92 188.22 -3.46Q181.38 0 172.12 0ZM162.01 -47.44V-8.56H172.04Q178.34 -8.56 182.74 -11.08Q187.13 -13.61 189.47 -18.08Q191.8 -22.56 191.8 -28.31Q191.8 -33.99 189.51 -38.31Q187.21 -42.62 182.82 -45.03Q178.42 -47.44 172.04 -47.44ZM226.72 0.78Q220.27 0.78 215.48 -1.83Q210.7 -4.43 208.06 -9.1Q205.41 -13.77 205.41 -19.83Q205.41 -25.98 208.06 -30.61Q210.7 -35.23 215.44 -37.84Q220.19 -40.44 226.41 -40.44Q232.48 -40.44 236.87 -37.96Q241.27 -35.47 243.72 -31.07Q246.17 -26.68 246.17 -20.69Q246.17 -19.52 246.09 -18.55Q246.01 -17.58 245.86 -16.64H216.14Q216.69 -12.6 218.71 -10.19Q221.43 -7 226.72 -7Q229.68 -7 231.89 -8.09Q234.11 -9.18 235.2 -11.43H245.16Q243.21 -5.76 238.51 -2.49Q233.8 0.78 226.72 0.78ZM216.3 -23.88H235.51Q235.12 -27.92 233.1 -30.1Q230.61 -32.67 226.33 -32.67Q221.43 -32.67 218.71 -29.4Q216.92 -27.22 216.3 -23.88ZM267.12 0.78Q258.69 0.78 253.71 -2.7Q248.73 -6.18 248.24 -12.34H257.77Q258.19 -9.46 260.59 -7.96Q262.98 -6.47 267.15 -6.47Q270.9 -6.47 272.7 -7.62Q274.51 -8.77 274.51 -10.9Q274.51 -12.49 273.47 -13.45Q272.42 -14.4 269.58 -15.04L263.2 -16.43Q256.45 -17.89 253.23 -20.87Q250.01 -23.85 250.01 -28.45Q250.01 -34.08 254.32 -37.26Q258.63 -40.44 266.28 -40.44Q273.86 -40.44 278.4 -37.3Q282.94 -34.16 283.42 -28.58H273.89Q273.53 -30.83 271.55 -32.01Q269.58 -33.2 266.05 -33.2Q262.8 -33.2 261.16 -32.19Q259.53 -31.19 259.53 -29.35Q259.53 -27.83 260.83 -26.88Q262.13 -25.93 265.14 -25.23L272.11 -23.71Q278.01 -22.42 281.03 -19.1Q284.04 -15.79 284.04 -11.26Q284.04 -5.55 279.61 -2.39Q275.18 0.78 267.12 0.78ZM288.63 0V-56.31H299.21V-23.41L313.68 -39.67H326.2L308.39 -20.84L326.98 0H314.14L299.21 -17.73V0Z"/></svg></a>
+    <nav aria-label="Main"><a href="/features/">Features</a><a href="/performance/" aria-current="page">Speed</a><a href="/security/">Security</a><a href="/teams/">Teams</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a></nav>
+    <div class="tools">
+      <button class="tool" id="theme" type="button" aria-label="Switch between light and dark"><svg class="i" aria-hidden="true"><use href="/assets/icons.0d037f5e.svg#moon"/></svg><svg class="i" aria-hidden="true"><use href="/assets/icons.0d037f5e.svg#sun"/></svg></button>
+      <a class="tool" href="https://github.com/Fluxdeskk/FluxDesk" aria-label="FluxDesk source code on GitHub"><svg class="i" aria-hidden="true"><use href="/assets/icons.0d037f5e.svg#github"/></svg></a>
+      <a class="btn small" href="/download/">Download</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Speed</span></nav>
+  <h1>Remote desktop for slow connections</h1>
+  <p class="lead">FluxDesk doesn’t treat your screen as a film. It sends what changed, text first, and always the newest version.</p>
+</div>
+<div class="wrap">
+  <section class="group split" id="delay">
+    <div class="sticky"><h2>Time to see a change</h2><p>On a 1 Mbit/s connection with a 150 ms round trip and 2% loss. The earlier version is FluxDesk one day before, without its new engine.</p>
+      <p class="legend"><span><i></i>Earlier version</span><span class="now"><i></i>Now</span></p></div>
+    <div class="plot" role="group" aria-label="Milliseconds from a change on the host to the same pixels on the viewer, before and now">
+      <div class="pair" tabindex="0"><h3>Type beside a playing video</h3><div class="was"><i style="--v:100.00"></i><b>14,572</b></div><div class="now"><i style="--v:0.71"></i><b>103</b></div><p class="tip">Slowest 5%: 18,459 before, 283 now</p></div>
+      <div class="pair" tabindex="0"><h3>Scroll a web page</h3><div class="was"><i style="--v:29.97"></i><b>4,367</b></div><div class="now"><i style="--v:0.67"></i><b>98</b></div><p class="tip">Slowest 5%: 5,766 before, 186 now</p></div>
+      <div class="pair" tabindex="0"><h3>Switch between windows</h3><div class="was"><i style="--v:23.52"></i><b>3,428</b></div><div class="now"><i style="--v:0.67"></i><b>98</b></div><p class="tip">Slowest 5%: 5,007 before, 929 now</p></div>
+      <div class="pair" tabindex="0"><h3>Type in an editor</h3><div class="was"><i style="--v:0.61"></i><b>89</b></div><div class="now"><i style="--v:0.58"></i><b>85</b></div><p class="tip">Slowest 5%: 254 before, 89 now</p></div>
+      <p class="axis">Middle result of each run, in milliseconds. Hover or tap a row for the slowest 5%.</p>
+    </div>
+  </section>
+
+  <section class="group" id="text">
+    <div class="split" style="margin-bottom:clamp(28px,4vw,48px)"><h2>The same text, the same moment</h2><p>Code scrolling down a 1080p screen, 60 times a second. The video codec used more data and still lost the letters. FluxDesk matched every pixel in all 75 frames.</p></div>
+    <figure class="window"><div class="compare tall">
+      <picture><img src="/assets/img/text-h264-1160.webp" srcset="/assets/img/text-h264-1160.webp 1160w" sizes="(max-width: 1400px) 92vw, 1280px" width="1160" height="655" alt="Code after H.264 video compression at 3.1 Mbit/s: smeared, unreadable letters" loading="lazy" decoding="async"></picture>
+      <picture><img src="/assets/img/text-weave-1160.webp" srcset="/assets/img/text-weave-1160.webp 1160w" sizes="(max-width: 1400px) 92vw, 1280px" width="1160" height="655" alt="The same code from FluxDesk at 2.6 Mbit/s: every letter exact" loading="lazy" decoding="async"></picture>
+      <span class="left">H.264 video<small>3.1 Mbit/s</small></span><span class="right">FluxDesk<small>2.6 Mbit/s</small></span>
+      <input type="range" min="4" max="96" value="50" aria-label="Compare video compression with FluxDesk">
+    </div></figure>
+    <p class="stamp">Frame 61 of 75, enlarged five times. H.264 came from an NVIDIA encoder tuned for the lowest delay and asked for 2 Mbit/s. Video codecs are still better for films and games, so FluxDesk has a video mode for those.</p>
+  </section>
+
+  <section class="group split" id="results"><div class="sticky"><h2>Every result</h2><p>Milliseconds, as the middle result and the slowest 5%.</p></div>
+    <div class="table" tabindex="0" role="region" aria-label="All measurements"><table><thead><tr><th scope="col">Action</th><th scope="col" class="num">Earlier version</th><th scope="col" class="num">Now</th></tr></thead><tbody>
+      <tr><th scope="colgroup" colspan="3" class="sub">1 Mbit/s, 150 ms, 2% loss</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">14,572 / 18,459</td><td class="num"><b>103 / 283</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">4,367 / 5,766</td><td class="num"><b>98 / 186</b></td></tr>
+      <tr><td>Switch between windows</td><td class="num">3,428 / 5,007</td><td class="num"><b>98 / 929</b></td></tr>
+      <tr><td>Open a page of photographs</td><td class="num">65,147</td><td class="num"><b>1,379</b></td></tr>
+      <tr><th scope="colgroup" colspan="3" class="sub">20 Mbit/s, 40 ms, 0.1% loss</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">428 / 711</td><td class="num"><b>50 / 77</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">220 / 352</td><td class="num"><b>31 / 38</b></td></tr>
+      <tr><td>Open a page of photographs</td><td class="num">1,726</td><td class="num"><b>143</b></td></tr>
+      <tr><th scope="colgroup" colspan="3" class="sub">Local network, 400 Mbit/s, 1 ms</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">99 / 171</td><td class="num"><b>11 / 30</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">41 / 65</td><td class="num"><b>10 / 16</b></td></tr>
+      <tr><td>Switch between windows</td><td class="num">12 / 22</td><td class="num"><b>16 / 67</b></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="group split" id="method"><div class="sticky"><h2>How we measured</h2></div><div class="facts">
+    <div><h3>The setup</h3><p>Two real FluxDesk endpoints on one Windows PC with a Ryzen 7 7445HS, and a simulated connection between them.</p></div>
+    <div><h3>The clock</h3><p>It starts when the screen changes on the host and stops when the viewer holds exactly those pixels.</p></div>
+    <div><h3>What is missing</h3><p>The delay of your keyboard, your monitor and the screen capture. Tests between two PCs are still to come.</p></div>
+    <div><h3>Other apps</h3><p>We have not measured them, so nothing here says FluxDesk is faster than another product.</p></div>
+  </div></section>
+  <p class="stamp" style="padding-bottom:clamp(64px,9vw,120px)">Measured on 20 December 2026. <a class="more" style="min-height:0" href="https://github.com/Fluxdeskk/FluxDesk/blob/main/PERFORMANCE.md">All measurements and how to repeat them <svg class="i" aria-hidden="true"><use href="/assets/icons.0d037f5e.svg#arrow"/></svg></a></p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="logo" href="/" aria-label="FluxDesk home"><svg viewBox="0 0 448 96" aria-hidden="true"><path d="M0 0H48A48 48 0 0 1 88.976 23H25V30H57V52.5H25V96H0Z"/><path class="rest" d="M64 30H92.497A48 48 0 0 1 48 96H32V59.5H64Z"/><path transform="translate(121 76)" d="M0 0V-56H38.73V-47.52H10.89V-30.64H36.87V-22.17H10.89V0ZM44.88 0V-56H55.46V0ZM76.53 0.78Q72.41 0.78 69.42 -1.01Q66.42 -2.8 64.83 -5.83Q63.23 -8.87 63.23 -12.68V-39.67H73.81V-14.78Q73.81 -11.28 75.56 -9.53Q77.31 -7.78 80.5 -7.78Q83.38 -7.78 85.56 -9.1Q87.73 -10.42 89.06 -12.83Q90.38 -15.24 90.38 -18.36V-39.67H100.96V0H90.61V-7.31Q88.74 -4.04 85.63 -1.87Q81.82 0.78 76.53 0.78ZM134.56 0 125.38 -13.38 115.73 0H104.22L120.17 -20.77L105.86 -39.67H117.76L125.84 -27.77L134.24 -39.67H145.83L131.13 -20.38L146.46 0ZM151.12 0V-56H172.04Q181.38 -56 188.26 -52.62Q195.14 -49.23 198.96 -42.97Q202.77 -36.71 202.77 -28.16Q202.77 -19.6 198.92 -13.26Q195.07 -6.92 188.22 -3.46Q181.38 0 172.12 0ZM162.01 -47.44V-8.56H172.04Q178.34 -8.56 182.74 -11.08Q187.13 -13.61 189.47 -18.08Q191.8 -22.56 191.8 -28.31Q191.8 -33.99 189.51 -38.31Q187.21 -42.62 182.82 -45.03Q178.42 -47.44 172.04 -47.44ZM226.72 0.78Q220.27 0.78 215.48 -1.83Q210.7 -4.43 208.06 -9.1Q205.41 -13.77 205.41 -19.83Q205.41 -25.98 208.06 -30.61Q210.7 -35.23 215.44 -37.84Q220.19 -40.44 226.41 -40.44Q232.48 -40.44 236.87 -37.96Q241.27 -35.47 243.72 -31.07Q246.17 -26.68 246.17 -20.69Q246.17 -19.52 246.09 -18.55Q246.01 -17.58 245.86 -16.64H216.14Q216.69 -12.6 218.71 -10.19Q221.43 -7 226.72 -7Q229.68 -7 231.89 -8.09Q234.11 -9.18 235.2 -11.43H245.16Q243.21 -5.76 238.51 -2.49Q233.8 0.78 226.72 0.78ZM216.3 -23.88H235.51Q235.12 -27.92 233.1 -30.1Q230.61 -32.67 226.33 -32.67Q221.43 -32.67 218.71 -29.4Q216.92 -27.22 216.3 -23.88ZM267.12 0.78Q258.69 0.78 253.71 -2.7Q248.73 -6.18 248.24 -12.34H257.77Q258.19 -9.46 260.59 -7.96Q262.98 -6.47 267.15 -6.47Q270.9 -6.47 272.7 -7.62Q274.51 -8.77 274.51 -10.9Q274.51 -12.49 273.47 -13.45Q272.42 -14.4 269.58 -15.04L263.2 -16.43Q256.45 -17.89 253.23 -20.87Q250.01 -23.85 250.01 -28.45Q250.01 -34.08 254.32 -37.26Q258.63 -40.44 266.28 -40.44Q273.86 -40.44 278.4 -37.3Q282.94 -34.16 283.42 -28.58H273.89Q273.53 -30.83 271.55 -32.01Q269.58 -33.2 266.05 -33.2Q262.8 -33.2 261.16 -32.19Q259.53 -31.19 259.53 -29.35Q259.53 -27.83 260.83 -26.88Q262.13 -25.93 265.14 -25.23L272.11 -23.71Q278.01 -22.42 281.03 -19.1Q284.04 -15.79 284.04 -11.26Q284.04 -5.55 279.61 -2.39Q275.18 0.78 267.12 0.78ZM288.63 0V-56.31H299.21V-23.41L313.68 -39.67H326.2L308.39 -20.84L326.98 0H314.14L299.21 -17.73V0Z"/></svg></a>
+      <p>Free, open-source remote desktop for Windows, macOS and Linux.</p>
+    </div>
+    <nav aria-label="Product"><p>Product</p><a href="/features/">Features</a><a href="/download/">Download</a><a href="/performance/">Speed</a><a href="/security/">Security</a></nav>
+    <nav aria-label="Learn"><p>Learn</p><a href="/guides/desktop/">Desktop guide</a><a href="/guides/teams/">Teams guide</a><a href="/guides/install/">Install and build</a><a href="/compare/">Compare tools</a></nav>
+    <nav aria-label="Project"><p>Project</p><a href="https://github.com/Fluxdeskk/FluxDesk">Source code</a><a href="https://github.com/Fluxdeskk/FluxDesk/releases">Releases</a><a href="https://github.com/Fluxdeskk/FluxDesk/issues">Report a problem</a><a href="https://github.com/Fluxdeskk/FluxDesk/blob/main/LICENSE">License</a></nav>
+    <p class="legal">© 2026 <a href="https://github.com/Fluxdeskk/FluxDesk/graphs/contributors">The FluxDesk authors</a>. Free software under AGPL 3.0. This site has no cookies and no trackers. TeamViewer, AnyDesk, Parsec and RustDesk are trademarks of their owners, who are not affiliated with FluxDesk.</p>
+  </div>
+</footer>
+</body>
+</html>

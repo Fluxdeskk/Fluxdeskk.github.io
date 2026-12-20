@@ -1,0 +1,61 @@
+{
+  "path": "performance/", "crumb": "Speed",
+  "title": "Speed: Remote Desktop on a Slow Connection | FluxDesk",
+  "description": "Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.",
+  "share": "fluxdesk-session-1600.jpg"
+}
+---
+<div class="wrap page-head">{{crumbs}}
+  <h1>Remote desktop for slow connections</h1>
+  <p class="lead">FluxDesk doesn’t treat your screen as a film. It sends what changed, text first, and always the newest version.</p>
+</div>
+<div class="wrap">
+  <section class="group split" id="delay">
+    <div class="sticky"><h2>Time to see a change</h2><p>On a 1 Mbit/s connection with a 150 ms round trip and 2% loss. The earlier version is FluxDesk one day before, without its new engine.</p>
+      <p class="legend"><span><i></i>Earlier version</span><span class="now"><i></i>Now</span></p></div>
+    <div class="plot" role="group" aria-label="Milliseconds from a change on the host to the same pixels on the viewer, before and now">
+      {{bars Type beside a playing video | 14572 | 18459 | 103 | 283}}
+      {{bars Scroll a web page | 4367 | 5766 | 98 | 186}}
+      {{bars Switch between windows | 3428 | 5007 | 98 | 929}}
+      {{bars Type in an editor | 89 | 254 | 85 | 89}}
+      <p class="axis">Middle result of each run, in milliseconds. Hover or tap a row for the slowest 5%.</p>
+    </div>
+  </section>
+
+  <section class="group" id="text">
+    <div class="split" style="margin-bottom:clamp(28px,4vw,48px)"><h2>The same text, the same moment</h2><p>Code scrolling down a 1080p screen, 60 times a second. The video codec used more data and still lost the letters. FluxDesk matched every pixel in all 75 frames.</p></div>
+    <figure class="window"><div class="compare tall">
+      {{img text-h264 | Code after H.264 video compression at 3.1 Mbit/s: smeared, unreadable letters | (max-width: 1400px) 92vw, 1280px}}
+      {{img text-weave | The same code from FluxDesk at 2.6 Mbit/s: every letter exact | (max-width: 1400px) 92vw, 1280px}}
+      <span class="left">H.264 video<small>3.1 Mbit/s</small></span><span class="right">FluxDesk<small>2.6 Mbit/s</small></span>
+      <input type="range" min="4" max="96" value="50" aria-label="Compare video compression with FluxDesk">
+    </div></figure>
+    <p class="stamp">Frame 61 of 75, enlarged five times. H.264 came from an NVIDIA encoder tuned for the lowest delay and asked for 2 Mbit/s. Video codecs are still better for films and games, so FluxDesk has a video mode for those.</p>
+  </section>
+
+  <section class="group split" id="results"><div class="sticky"><h2>Every result</h2><p>Milliseconds, as the middle result and the slowest 5%.</p></div>
+    <div class="table" tabindex="0" role="region" aria-label="All measurements"><table><thead><tr><th scope="col">Action</th><th scope="col" class="num">Earlier version</th><th scope="col" class="num">Now</th></tr></thead><tbody>
+      <tr><th scope="colgroup" colspan="3" class="sub">1 Mbit/s, 150 ms, 2% loss</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">14,572 / 18,459</td><td class="num"><b>103 / 283</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">4,367 / 5,766</td><td class="num"><b>98 / 186</b></td></tr>
+      <tr><td>Switch between windows</td><td class="num">3,428 / 5,007</td><td class="num"><b>98 / 929</b></td></tr>
+      <tr><td>Open a page of photographs</td><td class="num">65,147</td><td class="num"><b>1,379</b></td></tr>
+      <tr><th scope="colgroup" colspan="3" class="sub">20 Mbit/s, 40 ms, 0.1% loss</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">428 / 711</td><td class="num"><b>50 / 77</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">220 / 352</td><td class="num"><b>31 / 38</b></td></tr>
+      <tr><td>Open a page of photographs</td><td class="num">1,726</td><td class="num"><b>143</b></td></tr>
+      <tr><th scope="colgroup" colspan="3" class="sub">Local network, 400 Mbit/s, 1 ms</th></tr>
+      <tr><td>Type beside a playing video</td><td class="num">99 / 171</td><td class="num"><b>11 / 30</b></td></tr>
+      <tr><td>Scroll a web page</td><td class="num">41 / 65</td><td class="num"><b>10 / 16</b></td></tr>
+      <tr><td>Switch between windows</td><td class="num">12 / 22</td><td class="num"><b>16 / 67</b></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="group split" id="method"><div class="sticky"><h2>How we measured</h2></div><div class="facts">
+    <div><h3>The setup</h3><p>Two real FluxDesk endpoints on one Windows PC with a Ryzen 7 7445HS, and a simulated connection between them.</p></div>
+    <div><h3>The clock</h3><p>It starts when the screen changes on the host and stops when the viewer holds exactly those pixels.</p></div>
+    <div><h3>What is missing</h3><p>The delay of your keyboard, your monitor and the screen capture. Tests between two PCs are still to come.</p></div>
+    <div><h3>Other apps</h3><p>We have not measured them, so nothing here says FluxDesk is faster than another product.</p></div>
+  </div></section>
+  <p class="stamp" style="padding-bottom:clamp(64px,9vw,120px)">Measured on 20 December 2026. <a class="more" style="min-height:0" href="{{repo blob/main/PERFORMANCE.md}}">All measurements and how to repeat them {{icon arrow}}</a></p>
+</div>

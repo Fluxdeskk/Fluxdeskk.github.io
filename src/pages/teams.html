@@ -1,0 +1,43 @@
+{
+  "path": "teams/", "crumb": "Teams",
+  "title": "Teams: Self-Hosted Remote Desktop Server | FluxDesk",
+  "description": "Run your own FluxDesk server for a team: members, roles, shared rules, a support queue and an activity log. Free, with no limit tied to a paid plan.",
+  "share": "fluxdesk-day-and-night-1600.jpg"
+}
+---
+<div class="wrap page-head">{{crumbs}}
+  <h1>Self-hosted remote desktop for teams</h1>
+  <p class="lead">Decide who may connect and what they may do, on your own server. Free, like the rest of FluxDesk.</p>
+  <div class="actions"><a class="btn" href="{{url guides/teams/}}">Set up a server</a></div>
+</div>
+<div class="wrap">
+  <section class="group split"><div class="sticky"><h2>The server opens doors. It never sees a screen.</h2><p>It checks who may connect. The session itself runs between the two computers, encrypted.</p></div>
+    <figure class="diagram" tabindex="0" aria-label="Diagram of a team session"><svg viewBox="0 8 720 306" role="img" aria-labelledby="team-title team-text"><title id="team-title">How a team session works</title><desc id="team-text">Two members ask your server for permission. The encrypted session then runs directly between their computers.</desc>
+      <path class="f" d="M280 24h160v84H280z"/><path d="M300 48h.01M300 84h.01M280 66h160"/><text x="366" y="52" text-anchor="middle">Your server</text><text class="m" x="366" y="91" text-anchor="middle">members and rules</text>
+      <path class="dash" d="M280 88 136 186M440 88l144 98"/><text class="m" x="150" y="126" text-anchor="middle">May I?</text><text class="m" x="572" y="126" text-anchor="middle">May I?</text>
+      <path class="f" d="M40 186h170v90H40zM510 186h170v90H510z"/><path d="M98 296h54M125 276v20M568 296h54M595 276v20"/><text x="125" y="236" text-anchor="middle">Designer</text><text x="595" y="236" text-anchor="middle">Office workstation</text>
+      <path class="a" d="M210 232h300"/><path class="fa" d="M346 221h28v22h-28zM352 221v-6a8 8 0 0 1 16 0v6"/><text class="m" x="360" y="268" text-anchor="middle">Encrypted session</text></svg></figure>
+  </section>
+
+  <section class="group split"><div class="sticky"><h2>What you get</h2></div><div class="facts">
+    <div><h3>{{icon users}}Members and roles</h3><p>Owner, admin, member, viewer and guest, plus groups and your own roles.</p></div>
+    <div><h3>{{icon tune}}Shared rules</h3><p>Allowed tools, working hours, session length and a visible watermark.</p></div>
+    <div><h3>{{icon list}}Activity log</h3><p>Who connected, when and with which rights. An optional key reveals tampering.</p></div>
+    <div><h3>{{icon screen}}Shared computers</h3><p>See which are on, and wake one that sleeps.</p></div>
+    <div><h3>{{icon key}}Single sign-on</h3><p>OpenID Connect sign-in, SCIM accounts and authenticator codes.</p></div>
+    <div><h3>{{icon chat}}Support queue</h3><p>Requests, replies, appointments and ratings in one place.</p></div>
+    <div><h3>{{icon globe}}Guests in a browser</h3><p>Show one screen to someone without the app. They can only watch.</p></div>
+    <div><h3>{{icon code}}API and webhooks</h3><p>Connect it to the tools you already use.</p></div>
+  </div></section>
+
+  <section class="group split"><div class="sticky"><h2>Start in two commands</h2><p>With Python 3.11 or newer, from the FluxDesk folder. Keep the database file private. The guide shows how to open the server to your team.</p></div><div class="stack">
+    <div><h3 style="margin-bottom:12px">Create the workspace</h3>{{command python team/service.py --db team.sqlite --init "Studio" --owner "Your name"}}</div>
+    <div><h3 style="margin-bottom:12px">Start the server</h3>{{command python team/service.py --db team.sqlite --port 8745}}</div>
+  </div></section>
+
+  <section class="group split"><div class="sticky"><h2>Good to know</h2></div><div class="facts">
+    <div><h3>Someone approves each session</h3><p>A host can approve one visit ahead of time, for viewing only and up to 15 minutes.</p></div>
+    <div><h3>You run it</h3><p>Hosting, backups and updates are yours. There is no FluxDesk cloud.</p></div>
+  </div></section>
+</div>
+{{part valley}}

@@ -1,0 +1,20 @@
+# FluxDesk
+
+> See and control another computer from anywhere. FluxDesk is a free, open-source, end-to-end encrypted remote desktop for Windows, macOS and Linux.
+
+## Pages
+
+- [Features](https://fluxdeskk.github.io/features/): Everything in FluxDesk: exact text, several monitors, virtual screens, file transfer, chat, microphones, recording, saved computers and Wake-on-LAN.
+- [Download](https://fluxdeskk.github.io/download/): Get the free FluxDesk remote desktop app for Windows, macOS or Linux. See which package fits your computer, or build it from source in a few commands.
+- [Speed](https://fluxdeskk.github.io/performance/): Measured results for FluxDesk on slow connections: a typed letter in 0.1 seconds beside a playing video at 1 Mbit/s, and text that stays exact.
+- [Security](https://fluxdeskk.github.io/security/): How FluxDesk protects a session: end-to-end encryption, one-time links, a six-digit check, your approval, and control that stays off until you allow it.
+- [Teams](https://fluxdeskk.github.io/teams/): Run your own FluxDesk server for a team: members, roles, shared rules, a support queue and an activity log. Free, with no limit tied to a paid plan.
+- [Compare](https://fluxdeskk.github.io/compare/): An honest comparison for anyone looking for a TeamViewer, AnyDesk or Parsec alternative: price for work, source code, Linux, phones and own servers.
+- [Guides](https://fluxdeskk.github.io/guides/): Step-by-step help for FluxDesk: connect two computers, send files, set up a team server, and install or build the app on Windows, macOS and Linux.
+- [Desktop guide](https://fluxdeskk.github.io/guides/desktop/): How to share a screen, control another computer, send files, add a virtual screen and connect again later with the FluxDesk remote desktop app.
+- [Teams guide](https://fluxdeskk.github.io/guides/teams/): Set up the self-hosted FluxDesk Teams server: members, roles, policies, sign-in, browser viewing, support requests, webhooks and the API.
+- [Install and build](https://fluxdeskk.github.io/guides/install/): FluxDesk packages for Windows, macOS, Linux and Flatpak, the permissions each system needs, and how to build every package from source.
+
+## Source
+
+- [Source code](https://github.com/Fluxdeskk/FluxDesk): AGPL-3.0

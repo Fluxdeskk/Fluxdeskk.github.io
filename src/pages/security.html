@@ -1,0 +1,46 @@
+{
+  "path": "security/", "crumb": "Security",
+  "title": "Security: End-to-End Encrypted Remote Desktop | FluxDesk",
+  "description": "How FluxDesk protects a session: end-to-end encryption, one-time links, a six-digit check, your approval, and control that stays off until you allow it.",
+  "share": "fluxdesk-share-1600.jpg"
+}
+---
+<div class="wrap page-head">{{crumbs}}
+  <h1>End-to-end encrypted remote desktop</h1>
+  <p class="lead">Nobody gets in unless you say so, and nobody in between can look.</p>
+</div>
+<div class="wrap">
+  <section class="group split" id="encryption"><div class="sticky"><h2>Only the two of you</h2><p>The computers connect directly when they can. If a relay has to help, it carries data it cannot read.</p></div>
+    <figure class="diagram" tabindex="0" aria-label="Diagram of an encrypted session"><svg viewBox="0 8 720 232" role="img" aria-labelledby="flow-title flow-text"><title id="flow-title">How a session travels</title><desc id="flow-text">An encrypted line joins your computer and the other computer directly. A second, dashed line passes through a relay, which sees addresses, timing and the amount of data, but not the screen.</desc>
+      <path class="f" d="M20 96h170v108H20zM530 96h170v108H530z"/><path d="M78 224h54M105 204v20M588 224h54M615 204v20"/>
+      <text x="105" y="146" text-anchor="middle">Your computer</text><text class="m" x="105" y="166" text-anchor="middle">has the key</text><text x="615" y="146" text-anchor="middle">Other computer</text><text class="m" x="615" y="166" text-anchor="middle">has the key</text>
+      <path class="a" d="M190 176h340"/><path class="fa" d="M346 164h28v22h-28zM352 164v-6a8 8 0 0 1 16 0v6"/><text class="m" x="360" y="212" text-anchor="middle">Direct and encrypted</text>
+      <path class="a dash" d="M190 116c50 0 60-62 110-62M420 54c50 0 60 62 110 62"/><path class="f" d="M300 28h120v52H300z"/><text x="360" y="51" text-anchor="middle">Relay</text><text class="m" x="360" y="68" text-anchor="middle">cannot see inside</text></svg></figure>
+  </section>
+
+  <section class="group split" id="gates"><div class="sticky"><h2>Four gates</h2><p>All four have to open before anyone controls your computer.</p></div><div class="facts">
+    <div><h3>{{icon link}}A private link</h3><p>It works once and expires after one to ten minutes.</p></div>
+    <div><h3>{{icon key}}Six digits</h3><p>Both screens show the same code. If they differ, don’t connect.</p></div>
+    <div><h3>{{icon check}}Your approval</h3><p>The host clicks Allow for every new device.</p></div>
+    <div><h3>{{icon cursor}}Your permission</h3><p>Sessions start view only. Control, sound, microphones and files are separate switches.</p></div>
+  </div></section>
+
+  <section class="group split" id="after"><div class="sticky"><h2>You stay in charge</h2></div><div class="facts">
+    <div><h3>{{icon eye}}Choose what is seen</h3><p>Share one display and the others are never sent.</p></div>
+    <div><h3>{{icon power}}Stop at any moment</h3><p>End the session, or only take back control, with one click.</p></div>
+    <div><h3>{{icon users}}Saved devices</h3><p>See every device that may return, and remove it when you like.</p></div>
+    <div><h3>{{icon home}}Keep it local</h3><p>Choose Same network only. The session then works without the internet.</p></div>
+    <div><h3>{{icon server}}Use your own relay</h3><p>Set a private list, and only those servers are used.</p></div>
+    <div><h3>{{icon code}}Read the code</h3><p>Everything is public on <a href="{{repo}}">GitHub</a>, including the parts that encrypt.</p></div>
+  </div></section>
+
+  <section class="group split" id="limits"><div class="sticky"><h2>What it cannot do</h2><p>Good to know before you rely on it.</p></div><div class="facts">
+    <div><h3>No outside audit yet</h3><p>Independent experts have not reviewed FluxDesk.</p></div>
+    <div><h3>Control means everything</h3><p>Someone with control can use the whole desktop. Allow only people you trust.</p></div>
+    <div><h3>A screen can be copied</h3><p>A viewer can always photograph what they see. Add a watermark if that matters.</p></div>
+    <div><h3>Relays see some details</h3><p>They know IP addresses, timing and how much data passes.</p></div>
+  </div></section>
+
+  <section class="group"><div class="note"><b>Found a weakness?</b> Please don’t post it publicly first. Start from the <a href="{{repo security}}">security page on GitHub</a>.</div></section>
+  <p style="padding-bottom:clamp(64px,9vw,120px)"><a class="more" href="{{url guides/desktop/#internet-performance}}">Technical details of the connection {{icon arrow}}</a></p>
+</div>

@@ -1,0 +1,152 @@
+{
+  "path": "",
+  "title": "FluxDesk: Free, Open-Source Remote Desktop",
+  "description": "See and control another computer from anywhere. FluxDesk is a free, open-source, end-to-end encrypted remote desktop for Windows, macOS and Linux.",
+  "bodyclass": " class=\"home\""
+}
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Open-source remote desktop</h1>
+      <p class="lead">See and control another computer from anywhere. Free, encrypted, and no account needed.</p>
+      <div class="actions">
+        <a class="btn" href="{{url download/}}">{{icon down}}Download FluxDesk</a>
+        <a class="btn quiet" href="{{repo}}">{{icon code}}View the source</a>
+      </div>
+      <p class="systems"><span>{{icon check}}Windows</span><span>{{icon check}}macOS</span><span>{{icon check}}Linux</span></p>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="day">{{img mountain-cable-car-day | A cable car above a mountain valley by day | (max-width: 900px) 100vw, 70vw | first}}</div>
+    <div class="night">{{img mountain-cable-car-night | The same cable car and valley at night | (max-width: 900px) 100vw, 70vw | eager}}</div>
+    <div class="view" aria-hidden="true">
+      <div class="bar"><svg viewBox="0 0 96 96"><path fill="currentColor" d="M0 0H48A48 48 0 0 1 88.976 23H25V30H57V52.5H25V96H0Z"/><path fill="var(--logo-rest)" d="M64 30H92.497A48 48 0 0 1 48 96H32V59.5H64Z"/></svg>Studio PC<i><b></b></i></div>
+      <svg class="pointer" viewBox="0 0 24 24"><path d="m4 2 15 12.5-7 .8 4 7-3 1.5-4-7.2L4 21z" fill="#fff" stroke="#111" stroke-width="1.3"/></svg>
+      <p class="hint"><span class="by-day">Day here, night there.</span><span class="by-night">Night here, day there.</span> Drag the window.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="intro">
+      <h2>The other computer, in a window</h2>
+      <p class="lead">Everything you need sits behind one small button.</p>
+    </div>
+    <figure class="window session">
+      <div class="bar" aria-hidden="true"><svg viewBox="0 0 96 96"><path fill="currentColor" d="M0 0H48A48 48 0 0 1 88.976 23H25V30H57V52.5H25V96H0Z"/><path fill="var(--logo-rest)" d="M64 30H92.497A48 48 0 0 1 48 96H32V59.5H64Z"/></svg>Studio PC<i><b></b></i></div>
+      {{img remote-session-menu | A FluxDesk session showing another computer’s desktop, with the menu open for displays, files, sound, microphone and video settings | (max-width: 1400px) 92vw, 1280px | tone}}
+    </figure>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="intro"><h2>Connect in three steps</h2></div>
+    <div class="ride"><ol class="steps">
+      <li>
+        <div class="stage" aria-hidden="true"><div class="ui">
+          <div class="row">{{icon screen}}<div>Display 1<small>1920 × 1080</small></div><span class="end tick">{{icon check}}</span></div>
+          <div class="row press">Create invitation</div>
+        </div></div>
+        <div class="text"><h3><span>1</span>Share a screen</h3><p>Pick what the other person may see.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="ui">
+          <div class="row">{{icon link}}<span class="field">flux://••••••••••••</span></div>
+          <div class="row press">Copy link</div>
+        </div></div>
+        <div class="text"><h3><span>2</span>Send the link</h3><p>It works once and expires within ten minutes.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="ui">
+          <div class="row code">482 913</div>
+          <div class="row press">Allow connection</div>
+        </div></div>
+        <div class="text"><h3><span>3</span>Approve</h3><p>Both sides see the same six digits. Then you are in.</p></div>
+      </li>
+    </ol><div class="cable" aria-hidden="true"><svg viewBox="0 0 64 80"><use href="{{icons}}#cabin"/></svg></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="intro"><h2>Every feature. No paid plan.</h2></div>
+    <div class="grid">
+      <article class="cell wide">
+        <div class="compare">
+          {{img text-h264 | Scrolling code after H.264 video compression: the letters are smeared and unreadable | (max-width: 900px) 92vw, 740px}}
+          {{img text-weave | The same code in FluxDesk: every letter is exact | (max-width: 900px) 92vw, 740px}}
+          <span class="left">Video codec<small>6.4 KB a frame</small></span><span class="right">FluxDesk<small>5.3 KB a frame</small></span>
+          <input type="range" min="4" max="96" value="50" aria-label="Compare video compression with FluxDesk">
+        </div>
+        <div class="text"><h3>Text stays exact</h3><p>The same scrolling code, the same moment. <a class="more" style="min-height:0" href="{{url performance/#text}}">How we measured it {{icon arrow}}</a></p></div>
+      </article>
+      <article class="cell side">
+        <div class="stage left">
+          <p class="figure">0.1<small>seconds</small></p>
+          <div class="bars">
+            <div><span>Earlier version</span><b>14.6 s</b><i style="--v:100"></i></div>
+            <div class="now"><span>Now</span><b>0.1 s</b><i style="--v:.7"></i></div>
+          </div>
+        </div>
+        <div class="text"><h3>Quick when the internet is not</h3><p>Time for a typed letter to appear beside a playing video, on a 1&nbsp;Mbit/s connection.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><div class="ui">
+          <div class="row">{{icon cursor}}Keyboard and mouse<span class="end switch on"></span></div>
+          <div class="row">{{icon sound}}System sound<span class="end switch"></span></div>
+          <div class="row">{{icon folder}}File sharing<span class="end switch"></span></div>
+        </div></div>
+        <div class="text"><h3>You decide what is allowed</h3><p>Every session starts view only.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><svg class="draw" viewBox="0 0 300 150"><path class="f" d="M8 18h116v84H8zM176 18h116v84H176z"/><path d="M8 34h116M176 34h116M50 122h32M66 102v20M218 122h32M234 102v20"/><path class="a dash" d="M72 62c40-34 96-34 146 0"/><path class="a" d="m209 54 9 8-11 4"/><path class="fa" d="M214 60h26l10 10v26h-36zM240 60v10h10"/><path class="dash" d="M46 52h24l9 9v25H46z"/></svg></div>
+        <div class="text"><h3>Drop files across</h3><p>Drag files and folders to the other computer.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><svg class="draw" viewBox="0 0 300 150"><path class="f" d="M6 30h84v60H6zM102 30h84v60h-84z"/><path d="M34 110h28M48 90v20M130 110h28M144 90v20"/><path class="fa dash" d="M204 30h90v60h-90z"/><path class="a" d="M249 48v24M237 60h24"/></svg></div>
+        <div class="text"><h3>Add a screen that isn’t there</h3><p>Several monitors, plus virtual ones.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><div class="ui">
+          <div class="row">{{icon screen}}Studio PC<span class="end state up">Online</span></div>
+          <div class="row">{{icon screen}}Office laptop<span class="end state">Offline</span></div>
+          <div class="row">{{icon screen}}Home<span class="end state up">Online</span></div>
+        </div></div>
+        <div class="text"><h3>Come back any time</h3><p>Allow your own devices once, then connect without asking.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><svg class="draw" viewBox="0 0 300 150"><path class="f" d="M10 14h176v44H44l-16 16V58H10z"/><path d="M28 30h118M28 42h70"/><path class="a" d="M120 118c22-34 40 22 66-6s38-34 64-14 24 26 38 12"/><circle class="s" cx="288" cy="110" r="6"/></svg></div>
+        <div class="text"><h3>Talk, draw and point</h3><p>Chat, microphones, a whiteboard and a laser pointer.</p></div>
+      </article>
+      <article class="cell">
+        <div class="stage" aria-hidden="true"><svg class="draw" viewBox="0 0 300 150"><path class="dash" d="M112 62c-18 0-26-12-22-24 4-14 20-16 28-10 6-18 34-20 42-2 16-4 30 6 28 20-2 12-12 16-22 16z"/><path d="m128 26 44 40"/><path class="f" d="M14 78h80v52H14zM206 78h80v52h-80z"/><path class="a" d="M94 104h112"/><circle class="s" cx="150" cy="104" r="5"/></svg></div>
+        <div class="text"><h3>Works without the internet</h3><p>Stay on your own network and nothing leaves it.</p></div>
+      </article>
+    </div>
+    <p style="margin-top:28px"><a class="more" href="{{url features/}}">See every feature {{icon arrow}}</a></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div class="sticky">
+      <h2>Questions</h2>
+      <p><a class="more" href="{{url compare/}}">Compare remote desktop tools {{icon arrow}}</a></p>
+    </div>
+    <div class="facts">
+      <div><h3>What is FluxDesk?</h3><p>A free app for seeing and controlling another computer, over the internet or your own network.</p></div>
+      <div><h3>Is it really free?</h3><p>Yes, at home and at work. Every feature is included and the code is <a href="{{repo}}">open to everyone</a>.</p></div>
+      <div><h3>Is it safe?</h3><p>Sessions are end-to-end encrypted and you approve each new device. <a href="{{url security/}}">See how it protects you</a>.</p></div>
+      <div><h3>Do I need an account?</h3><p>No. You send a private link. Only an optional <a href="{{url teams/}}">team server</a> uses sign-ins.</p></div>
+      <div><h3>Can I reach a computer with nobody there?</h3><p>Yes, if you allowed your device earlier and FluxDesk is running there. It cannot sign in to Windows for you.</p></div>
+      <div><h3>Which systems does it run on?</h3><p>Windows is tested the most. Sharing from macOS and Linux is in preview.</p></div>
+      <div><h3>Is there a phone app?</h3><p>Not yet. A team server can show one screen in a phone’s browser, for viewing only.</p></div>
+      <div><h3>Who makes it?</h3><p>The FluxDesk authors, in the open on GitHub. You can <a href="{{repo commits/main}}">see every change</a> or help.</p></div>
+    </div>
+  </div>
+</section>
+
+{{part valley}}
