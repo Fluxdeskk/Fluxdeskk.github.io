@@ -320,12 +320,33 @@ pre code { font-size: 1em }
 .prose li + li { margin-top: 10px }
 .prose strong { color: var(--ink); font-weight: 600 }
 .prose :not(pre) > code { background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; overflow-wrap: anywhere }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line) }
-.card { background: var(--bg); padding: 30px 28px 32px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: background .2s }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px }
+.card { box-shadow: 0 0 0 1px var(--line); background: var(--bg); padding: 30px 28px 32px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: background .2s }
 .card:hover { background: var(--panel) }
 .card .i { color: var(--accent); width: 28px; height: 28px; margin-bottom: 22px }
 .card b { font-size: 1.3125rem; font-weight: 600; letter-spacing: -.02em }
 .card span { color: var(--muted) }
+
+/* Documentation */
+.docs { display: grid; grid-template-columns: 212px minmax(0, 1fr) 190px; gap: clamp(32px, 4vw, 56px); padding-block: clamp(32px, 4vw, 56px) clamp(80px, 10vw, 140px) }
+.docnav { position: sticky; top: calc(var(--top) + 24px); align-self: start; display: grid; max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; font-size: .9375rem; line-height: 1.35 }
+.docnav p { color: var(--ink); font-weight: 600; margin: 22px 0 6px }
+.docnav a { padding: 6px 12px; border-left: 1px solid var(--line); text-decoration: none; color: var(--muted) }
+.docnav a:hover { color: var(--ink) }
+.docnav a[aria-current] { color: var(--ink); font-weight: 600; border-left: 2px solid var(--accent); padding-left: 11px; background: var(--tint) }
+.docnav .home { display: flex; align-items: center; gap: 9px; border: 0; padding-left: 0; color: var(--ink); font-weight: 600 }
+.docnav .home .i { width: 18px; height: 18px; color: var(--accent) }
+.doc { max-width: 760px; width: 100%; justify-self: center }
+.doc h1 { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.25rem) }
+.doc header { margin-bottom: 40px } .doc header .lead { margin-top: 18px }
+.doc .stamp { margin-top: 56px; color: var(--muted) }
+.shot a { display: block; border: 1px solid var(--edge); background: var(--raised); cursor: zoom-in }
+.shot img { display: block; width: 100%; height: auto }
+.shot figcaption { margin-top: 10px; font-size: .9063rem; line-height: 1.45; color: var(--muted) }
+.prose > .shot { margin-block: 32px }
+.next-docs { margin-top: 56px } .next-docs h2 { font-size: 1.6rem; margin-bottom: 20px }
+.docs .card { padding: 22px 20px 24px } .docs .card .i { margin-bottom: 8px; width: 24px; height: 24px } .docs .card b { font-size: 1.0625rem } .docs .card span { font-size: .9375rem; line-height: 1.45 }
+.group > h2 + .cards { margin-top: 32px }
 
 /* Footer */
 .foot { border-top: 1px solid var(--line); padding-block: 64px 40px; font-size: .9688rem; background: var(--bg) }
@@ -339,6 +360,10 @@ pre code { font-size: 1em }
 .legal a { text-underline-offset: 3px }
 .legal { grid-column: 1 / -1; font-size: .875rem; border-top: 1px solid var(--line); padding-top: 26px; margin-top: 16px; max-width: none }
 
+@media (max-width: 1240px) {
+  .docs { grid-template-columns: 212px minmax(0, 1fr) }
+  .docs > .contents { display: none }
+}
 @media (max-width: 1080px) {
   .top .wrap { flex-wrap: wrap; gap: 0 20px }
   .top nav { order: 3; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; gap: 26px; min-height: 48px; border-top: 1px solid var(--line) }
@@ -356,7 +381,9 @@ pre code { font-size: 1em }
   .cable { display: none }
   .stage { padding-top: 34px }
   .cell, .cell.wide, .cell.side, .cell.half { grid-column: 1 / -1 }
-  .split, .guide { grid-template-columns: minmax(0, 1fr) }
+  .split, .guide, .docs { grid-template-columns: minmax(0, 1fr) }
+  .docnav { position: static; max-height: none; order: 2; border-top: 1px solid var(--line); padding-top: 28px }
+  .docnav a { padding-block: 10px }
   .sticky, .contents { position: static; max-height: none }
   .foot .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .foot .about { grid-column: 1 / -1 }
@@ -375,4 +402,4 @@ pre code { font-size: 1em }
 @media (min-width: 641px) and (max-width: 900px) {
   .cell { grid-column: span 6 } .cell.wide, .cell.side { grid-column: 1 / -1 }
 }
-@media print { .top, .foot, .contents, .command button { display: none } }
+@media print { .top, .foot, .contents, .docnav, .command button { display: none } }

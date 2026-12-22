@@ -6,8 +6,9 @@
                                    Download page links straight to its files
 
 Pages live in src/pages. Each starts with its settings as JSON, then a line of
-dashes, then HTML. The guides come from the FluxDesk repository beside this one,
-or from the folder in the environment variable FLUXDESK.
+dashes, then HTML. The documentation in src/docs is the same with Markdown. The
+long guides come from the FluxDesk repository beside this one, or from the folder
+in the environment variable FLUXDESK.
 """
 import hashlib, html, json, os, re, shutil, sys
 from datetime import date
@@ -21,6 +22,7 @@ SITE = json.loads((SRC / "site.json").read_text(encoding="utf8"))
 BASE = SITE["base"].rstrip("/") + "/"
 PREFIX = re.sub(r"^https?://[^/]+", "", BASE)
 IMAGES = json.loads((SRC / "images.json").read_text(encoding="utf8"))
+SHOTS = json.loads((SRC / "docimages.json").read_text(encoding="utf8"))
 REPO = SITE["repository"]
 DATES = SRC / "dates.json"
 RELEASE = SRC / "release.json"
@@ -68,6 +70,22 @@ def picture(name, alt, sizes, *flags):
         day, night = ("day", "night") if f"{name}-day" in IMAGES else ("light", "dark")
         return one(f"{name}-{day}", ' class="by-day"') + one(f"{name}-{night}", ' class="by-night"')
     return one(name)
+
+
+def screenshot(name, alt, caption, first=False):
+    """A picture of the app in the documentation, by day and by night. A click opens it in full size."""
+    column, out = 760, ""
+    for tone, css in (("light", "by-day"), ("dark", "by-night")):
+        entry = SHOTS[f"{name}-{tone}"]
+        url = lambda width, kind: f"{PREFIX}assets/docs/{name}-{tone}-{width}.{kind}"
+        width, height = entry["sizes"][-1]
+        wide = min(column, entry["natural"])
+        sizes = f"(max-width: {wide + 60}px) 92vw, {wide}px"
+        load = 'fetchpriority="high"' if first and tone == "light" else 'loading="lazy" decoding="async"'
+        out += (f'<a class="{css}" href="{url(width, "avif")}"><picture><source type="image/avif" srcset="'
+                + ", ".join(f"{url(w, 'avif')} {w}w" for w, _ in entry["sizes"]) + f'" sizes="{sizes}">'
+                f'<img src="{url(entry["webp"], "webp")}" width="{width}" height="{height}" alt="{html.escape(alt, quote=True)}" {load}></picture></a>')
+    return f'<figure class="shot" style="max-width:{wide}px">{out}<figcaption>{caption}</figcaption></figure>'
 
 
 def fetch_release():
@@ -122,6 +140,11 @@ def downloads(part):
     return f'<div class="files">{"".join(rows)}</div>'
 
 
+def command(words):
+    return (f'<div class="command"><pre tabindex="0"><code>{words}</code></pre><button type="button" aria-label="Copy" '
+            f'data-copy="{ICONS}#copy" data-done="{ICONS}#check">{icon("copy")}</button></div>')
+
+
 def expand(text, page):
     """Fill in {{icon x}}, {{img …}}, {{url /x/}}, {{repo path}} and {{setting}}."""
     def fill(match):
@@ -140,13 +163,14 @@ def expand(text, page):
         if word == "command":
             # <<windows-x64-full>> stands for the file name of a package.
             words = re.sub(r"&lt;&lt;(.+?)&gt;&gt;", lambda found: downloads("name " + found[1]), html.escape(rest))
-            return (f'<div class="command"><pre tabindex="0"><code>{words}</code></pre><button type="button" aria-label="Copy" '
-                    f'data-copy="{ICONS}#copy" data-done="{ICONS}#check">{icon("copy")}</button></div>')
+            return command(words)
         if word == "bars":
             name, before, worst, now, slowest = [part.strip() for part in rest.split("|")]
             row = lambda kind, value: (f'<div class="{kind}"><i style="--v:{100 * int(value) / 14572:.2f}"></i><b>{int(value):,}</b></div>')
             tip = f'<p class="tip">Slowest 5%: {int(worst):,} before, {int(slowest):,} now</p>'
             return (f'<div class="pair" tabindex="0"><h3>{name}</h3>{row("was", before)}{row("now", now)}{tip}</div>')
+        if word == "docs":
+            return overview()
         if word == "part":
             return expand((SRC / "parts" / f"{rest}.html").read_text(encoding="utf8"), page)
         return str(page.get(word, SITE.get(word, "")))
@@ -175,7 +199,9 @@ def inline(text):
         if target.startswith("http://127.0.0.1"):
             return label  # Only means something on the reader's own computer.
         name, _, anchor = target.partition("#")
-        if not name.startswith("http") and name:
+        if name.startswith("/"):
+            name = PREFIX + name[1:]
+        elif not name.startswith("http") and name:
             name = name.removeprefix("guides/").removeprefix("./")
             name = PREFIX + GUIDE_LINKS[name] if name in GUIDE_LINKS else f"{REPO}/blob/main/{name.removeprefix('../')}"
         return hold(f'<a href="{html.escape(name + ("#" + anchor if anchor else ""), quote=True)}">') + label + hold("</a>")
@@ -189,11 +215,11 @@ def inline(text):
 NUM, COL = ' class="num"', ' scope="col"'
 
 
-def markdown(text):
-    """Convert a guide. Returns its HTML and its section headings."""
+def markdown(text, copy=False):
+    """Convert a guide or a page of the documentation. Returns its HTML and its section headings."""
     lines, out, heads, i, tables = text.replace("\r\n", "\n").split("\n"), [], [], 0, 0
     def starts(line):
-        return bool(re.match(r"(#{1,6} |```|\||[-*] |\d+\. )", line))
+        return bool(re.match(r"(#{1,6} |```|\||[-*] |\d+\. |!\[|> )", line))
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -203,7 +229,14 @@ def markdown(text):
             while not lines[i].startswith("```"):
                 body.append(lines[i]); i += 1
             i += 1
-            out.append(f'<pre tabindex="0"><code>{html.escape(chr(10).join(body))}</code></pre>')
+            words = html.escape("\n".join(body))
+            out.append(command(words) if copy else f'<pre tabindex="0"><code>{words}</code></pre>')
+        elif match := re.fullmatch(r'!\[(.+?)\]\(([\w-]+) "(.+)"\)', line):
+            out.append(screenshot(match[2], match[1], inline(match[3]), first=not any("<figure" in part for part in out)))
+            i += 1
+        elif line.startswith("> "):
+            out.append(f'<p class="note">{inline(line[2:])}</p>')
+            i += 1
         elif match := re.match(r"(#{1,6}) (.+)", line):
             level, label = len(match[1]), inline(match[2])
             if level > 1:
@@ -243,11 +276,17 @@ def markdown(text):
 
 # ---------------------------------------------------------------- pages
 
+def parents(page):
+    """The pages above this one. The long guides belong to the documentation, although their address doesn't say so."""
+    parts = page["path"].strip("/").split("/")
+    return [page["parent"]] if page.get("parent") else ["/".join(parts[:n]) + "/" for n in range(1, len(parts))]
+
+
 def structured(page):
     """What the page says, for machines. Only facts that are visible on the page."""
     url = BASE + page["path"]
     site, owner = BASE + "#website", BASE + "#organization"
-    picture_url = BASE + "assets/img/" + page["share"]
+    picture_url = page["shareurl"]
     graph = []
     if page["path"] == "":
         logo = BASE + "assets/fluxdesk-logo.png"
@@ -265,12 +304,13 @@ def structured(page):
              "screenshot": BASE + "assets/img/remote-session-menu-dark-1800.webp", "author": {"@id": owner}}]
     graph.append({"@type": "WebPage", "@id": url, "url": url, "name": page["title"], "description": page["description"],
                   "inLanguage": "en", "isPartOf": {"@id": site}, "primaryImageOfPage": picture_url, "dateModified": page["modified"]})
+    if page.get("doc") or page.get("guide"):
+        graph.append({"@type": "TechArticle", "@id": url + "#article", "headline": page["heading"], "description": page["description"],
+                      "image": [BASE + one for one in page["pictures"]] or picture_url, "datePublished": page["published"], "dateModified": page["modified"], "inLanguage": "en",
+                      "mainEntityOfPage": {"@id": url}, "about": {"@id": BASE + "#app"},
+                      "author": {"@type": "Organization", "name": "The FluxDesk authors", "url": SITE["organization"]}, "publisher": {"@id": owner}})
     if page["path"]:
-        trail, parts = [("Home", BASE)], page["path"].strip("/").split("/")
-        for n in range(1, len(parts)):
-            parent = "/".join(parts[:n]) + "/"
-            trail.append((CRUMBS[parent], BASE + parent))
-        trail.append((page["crumb"], None))
+        trail = [("Home", BASE)] + [(CRUMBS[parent], BASE + parent) for parent in parents(page)] + [(page["crumb"], None)]
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": n, "name": name, **({"item": link} if link else {})} for n, (name, link) in enumerate(trail, 1)]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -279,24 +319,72 @@ def structured(page):
 def crumbs(page):
     if not page["path"]:
         return ""
-    parts = page["path"].strip("/").split("/")
-    links = [f'<a href="{PREFIX}">Home</a>']
-    for n in range(1, len(parts)):
-        parent = "/".join(parts[:n]) + "/"
-        links.append(f'<a href="{PREFIX}{parent}">{CRUMBS[parent]}</a>')
+    links = [f'<a href="{PREFIX}">Home</a>'] + [f'<a href="{PREFIX}{parent}">{CRUMBS[parent]}</a>' for parent in parents(page)]
     return '<nav class="crumbs" aria-label="Breadcrumb">' + "<span>/</span>".join(links) + f'<span>/</span><span aria-current="page">{page["crumb"]}</span></nav>'
 
 
 def navigation(page):
     links = []
     for path, label in SITE["navigation"]:
-        here = ' aria-current="page"' if page["path"] == path else ' class="within"' if page["path"].startswith(path) else ""
+        here = ' aria-current="page"' if page["path"] == path else ' class="within"' if path in parents(page) else ""
         links.append(f'<a href="{PREFIX}{path}"{here}>{label}</a>')
     return "".join(links)
 
 
+def load_docs():
+    """The documentation, in the order of its file names."""
+    release, docs = json.loads(RELEASE.read_text(encoding="utf8")), []
+    for file in sorted((SRC / "docs").glob("*.md")):
+        head, text = file.read_text(encoding="utf8").split("\n---\n", 1)
+        page = json.loads(head)
+        text = re.sub(r"<<(.+?)>>", lambda m: release["version"] if m[1] == "version" else release["packages"][m[1]]["name"], text)
+        body, heads = markdown(text, copy=True)
+        first = re.search(r'^!\[.+?\]\(([\w-]+) ', text, re.M)
+        docs.append({**page, "doc": True, "text": body, "heads": heads, "words": page["heading"] + page["lead"] + text,
+                     "share": f"assets/docs/{first[1]}-1600.jpg" if first else "fluxdesk-session-1600.jpg",
+                     "pictures": list(dict.fromkeys(f"assets/docs/{name}-1600.jpg" for name in re.findall(r'^!\[.+?\]\(([\w-]+) ', text, re.M)))})
+    return docs
+
+
+def groups():
+    found = {}
+    for page in DOCS:
+        found.setdefault(page["group"], []).append(page)
+    return found
+
+
+def overview():
+    """The start page of the documentation: every page, in groups."""
+    parts = []
+    for name, pages in groups().items():
+        cards = "".join(f'<a class="card" href="{PREFIX}{page["path"]}">{icon(page["icon"])}<b>{page["crumb"]}</b><span>{page["lead"]}</span></a>' for page in pages)
+        parts.append(f'<section class="group"><h2 id="{slug(name)}">{name}</h2><div class="cards">{cards}</div></section>')
+    return "".join(parts)
+
+
+def doc_body(page):
+    """A page of the documentation: all pages on the left, the text, and its sections on the right."""
+    side = ""
+    for name, pages in groups().items():
+        links = "".join(f'<a href="{PREFIX}{one["path"]}"' + (' aria-current="page"' if one is page else "") + f'>{one["crumb"]}</a>' for one in pages)
+        side += f"<p>{name}</p>{links}"
+    side += "<p>Full reference</p>" + "".join(f'<a href="{PREFIX}{guide["path"]}">{guide["crumb"]}</a>' for guide in SITE["guides"])
+    contents = "".join(f'<a href="#{key}">{label}</a>' for level, key, label in page["heads"] if level == 2)
+    known = {one["path"]: one for one in DOCS}
+    related = "".join(f'<a class="card" href="{PREFIX}{path}">{icon(known[path]["icon"])}<b>{known[path]["crumb"]}</b><span>{known[path]["lead"]}</span></a>'
+                      for path in page["related"] if path in known)
+    version = json.loads(RELEASE.read_text(encoding="utf8"))["version"]
+    return (f'<div class="wrap docs"><nav class="docnav" aria-label="Documentation"><a class="home" href="{PREFIX}docs/">{{{{icon list}}}}All documentation</a>{side}</nav>'
+            f'<article class="doc"><header>{{{{crumbs}}}}<h1>{page["heading"]}</h1><p class="lead">{page["lead"]}</p></header>'
+            f'<div class="prose">\0{page["text"]}</div>'
+            f'<p class="stamp">Written for FluxDesk {version} by <a href="{REPO}/graphs/contributors">the FluxDesk authors</a>. Updated on <time datetime="{page["modified"]}">{page["updated"]}</time>. '
+            f'<a href="{REPO}/issues">Report a mistake</a></p>'
+            f'<section class="next-docs" aria-labelledby="next-docs"><h2 id="next-docs">Read next</h2><div class="cards">{related}</div></section></article>'
+            f'<nav class="contents" aria-label="On this page"><p>On this page</p>{contents}</nav></div>')
+
+
 def load_pages():
-    pages = []
+    pages = list(DOCS)
     for file in sorted((SRC / "pages").glob("*.html")):
         head, body = file.read_text(encoding="utf8").split("\n---\n", 1)
         pages.append({**json.loads(head), "body": body})
@@ -305,7 +393,7 @@ def load_pages():
         source = re.sub(r"\A# .+\n", "", source)
         body, heads = markdown(source)
         contents = "".join(f'<a href="#{key}">{label}</a>' for level, key, label in heads if level == 2)
-        pages.append({**guide, "guide": True, "body":
+        pages.append({**guide, "guide": True, "parent": "docs/", "pictures": [], "body":
             f'<div class="wrap page-head">{{{{crumbs}}}}<h1>{guide["heading"]}</h1><p class="lead">{guide["lead"]}</p></div>'
             f'<div class="wrap guide"><nav class="contents" aria-label="On this page"><p>On this page</p>{contents}</nav>'
             f'<article class="prose">\0{body}</article></div>'})
@@ -313,28 +401,34 @@ def load_pages():
 
 
 def main():
-    global ICONS, CRUMBS
+    global ICONS, CRUMBS, DOCS
     ICONS = fingerprint(SRC / "icons.svg", "icons.svg")
+    DOCS = load_docs()
     layout = (SRC / "layout.html").read_text(encoding="utf8")
     pages = load_pages()
     CRUMBS = {page["path"]: page["crumb"] for page in pages if page.get("crumb")}
     shared = {"css": fingerprint(SRC / "style.css", "style.css"), "js": fingerprint(SRC / "site.js", "site.js")}
     dates = json.loads(DATES.read_text()) if DATES.exists() else {}
+    order = SITE["order"][:]
+    order[order.index("docs/") + 1:order.index("docs/") + 1] = [page["path"] for page in DOCS]
     for folder in {page["path"].split("/")[0] for page in pages if page["path"] and not page.get("file")}:
         shutil.rmtree(ROOT / folder, ignore_errors=True)
     for page in pages:
         key = page["path"] or "/"
         # A page is "updated" only when its own words change, not when the design does.
-        words = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page["title"] + page["description"] + page["body"]))
+        words = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page["title"] + page["description"] + (page.get("words") or page["body"])))
         mark = hashlib.sha256(words.encode()).hexdigest()[:16]
-        if dates.get(key, [None])[0] != mark:
-            dates[key] = [mark, date.today().isoformat()]
-        page["modified"] = dates[key][1]
+        old = dates.get(key, [None, date.today().isoformat()])
+        if old[0] != mark:
+            dates[key] = [mark, date.today().isoformat(), old[-1]]
+        page["modified"], page["published"] = dates[key][1], dates[key][-1]
         page["updated"] = "{0.day} {0:%B %Y}".format(date.fromisoformat(page["modified"]))
         page.setdefault("share", "fluxdesk-day-and-night-1600.jpg")
         page["icons"] = ICONS
         page["crumbs"], page["navigation"] = crumbs(page), navigation(page)
-        page["canonical"], page["shareurl"] = BASE + page["path"], BASE + "assets/img/" + page["share"]
+        page["canonical"], page["shareurl"] = BASE + page["path"], BASE + ("" if "/" in page["share"] else "assets/img/") + page["share"]
+        if page.get("doc"):
+            page["body"] = doc_body(page)
         page["schema"] = "" if page.get("file") else f'<script type="application/ld+json">{structured(page)}</script>'
         page["index"] = "noindex" if page.get("file") else "max-image-preview:large"
         page["verify"] = f'<meta name="google-site-verification" content="{SITE["google_verification"]}">' if SITE["google_verification"] and not page["path"] else ""
@@ -348,7 +442,7 @@ def main():
         page["html"] = text
     DATES.write_text(json.dumps(dates, indent=1, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     listed = [page for page in pages if not page.get("file")]
-    listed.sort(key=lambda page: SITE["order"].index(page["path"]))
+    listed.sort(key=lambda page: order.index(page["path"]))
     rows = []
     for page in listed:
         shown = dict.fromkeys(re.findall(r'<img src="([^"]+)"', page["html"]))
@@ -360,6 +454,11 @@ def main():
     (ROOT / "llms.txt").write_text(f"# FluxDesk\n\n> {pages[[p['path'] for p in pages].index('')]['description']}\n\n## Pages\n\n" +
         "\n".join(f'- [{p.get("heading") or p["crumb"]}]({BASE}{p["path"]}): {p["description"]}' for p in listed if p["path"]) +
         f"\n\n## Source\n\n- [Source code]({REPO}): AGPL-3.0\n", encoding="utf8", newline="\n")
+    # Addresses that moved. Search engines treat an instant refresh as a permanent redirect.
+    for source, target in SITE["moved"].items():
+        (ROOT / source).mkdir(parents=True, exist_ok=True)
+        (ROOT / source / "index.html").write_text(f'<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Moved</title>\n<link rel="canonical" href="{BASE}{target}">\n'
+            f'<meta http-equiv="refresh" content="0; url={PREFIX}{target}">\n<p>This page moved to <a href="{PREFIX}{target}">{BASE}{target}</a>.</p>\n</html>\n', encoding="utf8", newline="\n")
     (ROOT / ".nojekyll").touch()
     check(pages)
     print(len(pages), "pages written for", BASE)
@@ -378,6 +477,10 @@ def check(pages):
             if page[field] in seen:
                 say(f"same {field} as {seen[page[field]]}")
             seen[page[field]] = name
+        if page.get("doc"):
+            if not page["pictures"]: say("a page of the documentation needs a picture")
+            for path in page["related"]:
+                if path not in ids: say(f"unknown related page {path}")
         if len(page["title"]) > 65: say(f"title has {len(page['title'])} characters")
         if not 70 <= len(page["description"]) <= 160 and not page.get("file"): say(f"description has {len(page['description'])} characters")
         if len(re.findall(r"<h1[\s>]", text)) != 1: say("needs exactly one h1")

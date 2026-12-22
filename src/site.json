@@ -3,8 +3,9 @@
   "repository": "https://github.com/Fluxdeskk/FluxDesk",
   "organization": "https://github.com/Fluxdeskk",
   "google_verification": "",
-  "navigation": [["features/", "Features"], ["performance/", "Speed"], ["security/", "Security"], ["teams/", "Teams"], ["compare/", "Compare"], ["guides/", "Guides"]],
-  "order": ["", "features/", "download/", "performance/", "security/", "teams/", "compare/", "guides/", "guides/desktop/", "guides/teams/", "guides/install/"],
+  "navigation": [["features/", "Features"], ["performance/", "Speed"], ["security/", "Security"], ["teams/", "Teams"], ["compare/", "Compare"], ["docs/", "Docs"]],
+  "order": ["", "features/", "download/", "performance/", "security/", "teams/", "compare/", "docs/", "guides/desktop/", "guides/teams/", "guides/install/"],
+  "moved": {"guides/": "docs/"},
   "guides": [
     {"source": "desktop.md", "path": "guides/desktop/", "crumb": "Desktop guide", "heading": "Desktop guide",
      "title": "Desktop Guide: Connect, Control and Share | FluxDesk",

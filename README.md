@@ -14,14 +14,24 @@ python src/build.py --serve    # write them and open http://localhost:8000/
 | To change | Edit |
 | --- | --- |
 | Words on a page | `src/pages` |
+| The documentation | `src/docs`, in Markdown. The file name sets the order, `group` the heading in the menu |
 | Header, footer, page settings | `src/layout.html`, `src/site.json` |
 | Colors and layout | `src/style.css` |
 | The guides | `guides` in the [FluxDesk repository](https://github.com/Fluxdeskk/FluxDesk), checked out beside this one as `fluxdesk` |
 | Pictures | `src/images.py` |
+| Pictures of the app in the documentation | `src/docimages.py`, from captures in both themes |
 
 Keep `google936b79356f4045f2.html`. It proves to Google Search Console who owns the site, and deleting it ends that access.
 
 The build stops if a link, picture, title or description is broken or missing. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`, and dates a page only when its words change.
+
+## Write a page of the documentation
+
+Copy a file in `src/docs`. The settings at its top are the address, title, description, heading, lead and related pages. In the text, `![what it shows](picture-name "Caption")` places a picture from `src/docimages.json`, `> text` a note, and `<<windows-x64-full>>` the name of a package. The page appears in the menu, the start page, the sitemap and `llms.txt` by itself.
+
+One page answers one question. Before adding one, check that no other page answers it already. Search engines treat many similar pages as spam. State only what the app does, and say so when something is untested.
+
+`moved` in `src/site.json` lists old addresses and where they lead now.
 
 ## After a FluxDesk release
 

@@ -1,0 +1,1190 @@
+{
+ "add-virtual-screen-menu-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "add-virtual-screen-menu-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "allowed-devices-remove-access-dark": {
+  "natural": 1360,
+  "sizes": [
+   [
+    720,
+    413
+   ],
+   [
+    1120,
+    642
+   ],
+   [
+    1520,
+    872
+   ]
+  ],
+  "webp": 1120
+ },
+ "allowed-devices-remove-access-light": {
+  "natural": 1360,
+  "sizes": [
+   [
+    720,
+    413
+   ],
+   [
+    1120,
+    642
+   ],
+   [
+    1520,
+    872
+   ]
+  ],
+  "webp": 1120
+ },
+ "always-allow-device-unattended-access-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "always-allow-device-unattended-access-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "arrange-remote-displays-dark": {
+  "natural": 620,
+  "sizes": [
+   [
+    620,
+    470
+   ],
+   [
+    1240,
+    940
+   ]
+  ],
+  "webp": 1240
+ },
+ "arrange-remote-displays-light": {
+  "natural": 620,
+  "sizes": [
+   [
+    620,
+    470
+   ],
+   [
+    1240,
+    940
+   ]
+  ],
+  "webp": 1240
+ },
+ "change-remote-resolution-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "change-remote-resolution-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "connect-to-remote-computer-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "connect-to-remote-computer-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "fit-fill-actual-pixels-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "fit-fill-actual-pixels-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "invite-more-viewers-dark": {
+  "natural": 683,
+  "sizes": [
+   [
+    683,
+    495
+   ],
+   [
+    1366,
+    990
+   ]
+  ],
+  "webp": 1366
+ },
+ "invite-more-viewers-light": {
+  "natural": 683,
+  "sizes": [
+   [
+    683,
+    495
+   ],
+   [
+    1366,
+    990
+   ]
+  ],
+  "webp": 1366
+ },
+ "join-team-workspace-dark": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "join-team-workspace-light": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "mcp-server-ai-agents-setup-dark": {
+  "natural": 640,
+  "sizes": [
+   [
+    640,
+    620
+   ],
+   [
+    1280,
+    1240
+   ]
+  ],
+  "webp": 1280
+ },
+ "mcp-server-ai-agents-setup-light": {
+  "natural": 640,
+  "sizes": [
+   [
+    640,
+    620
+   ],
+   [
+    1280,
+    1240
+   ]
+  ],
+  "webp": 1280
+ },
+ "offline-help-search-dark": {
+  "natural": 570,
+  "sizes": [
+   [
+    570,
+    620
+   ],
+   [
+    1140,
+    1240
+   ]
+  ],
+  "webp": 1140
+ },
+ "offline-help-search-light": {
+  "natural": 570,
+  "sizes": [
+   [
+    570,
+    620
+   ],
+   [
+    1140,
+    1240
+   ]
+  ],
+  "webp": 1140
+ },
+ "privacy-mode-permission-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "privacy-mode-permission-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "private-invitation-link-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "private-invitation-link-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "quick-find-tools-dark": {
+  "natural": 530,
+  "sizes": [
+   [
+    530,
+    341
+   ],
+   [
+    1060,
+    682
+   ]
+  ],
+  "webp": 1060
+ },
+ "quick-find-tools-light": {
+  "natural": 530,
+  "sizes": [
+   [
+    530,
+    341
+   ],
+   [
+    1060,
+    682
+   ]
+  ],
+  "webp": 1060
+ },
+ "recent-computers-online-status-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "recent-computers-online-status-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "remote-desktop-latency-graph-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "remote-desktop-latency-graph-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "remote-file-transfer-dark": {
+  "natural": 720,
+  "sizes": [
+   [
+    720,
+    560
+   ],
+   [
+    1440,
+    1120
+   ]
+  ],
+  "webp": 1440
+ },
+ "remote-file-transfer-light": {
+  "natural": 720,
+  "sizes": [
+   [
+    720,
+    560
+   ],
+   [
+    1440,
+    1120
+   ]
+  ],
+  "webp": 1440
+ },
+ "remote-session-controls-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "remote-session-controls-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "saved-computers-wake-on-lan-vnc-dark": {
+  "natural": 1240,
+  "sizes": [
+   [
+    720,
+    418
+   ],
+   [
+    1120,
+    650
+   ],
+   [
+    1520,
+    883
+   ]
+  ],
+  "webp": 1120
+ },
+ "saved-computers-wake-on-lan-vnc-light": {
+  "natural": 1240,
+  "sizes": [
+   [
+    720,
+    418
+   ],
+   [
+    1120,
+    650
+   ],
+   [
+    1520,
+    883
+   ]
+  ],
+  "webp": 1120
+ },
+ "session-options-limits-watermark-dark": {
+  "natural": 484,
+  "sizes": [
+   [
+    484,
+    597
+   ],
+   [
+    968,
+    1194
+   ]
+  ],
+  "webp": 968
+ },
+ "session-options-limits-watermark-light": {
+  "natural": 484,
+  "sizes": [
+   [
+    484,
+    597
+   ],
+   [
+    968,
+    1194
+   ]
+  ],
+  "webp": 968
+ },
+ "session-tools-privacy-power-menu-dark": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "session-tools-privacy-power-menu-light": {
+  "natural": 1280,
+  "sizes": [
+   [
+    720,
+    405
+   ],
+   [
+    1120,
+    630
+   ],
+   [
+    1520,
+    855
+   ]
+  ],
+  "webp": 1120
+ },
+ "share-screen-remote-control-settings-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "share-screen-remote-control-settings-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "six-digit-code-approve-connection-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "six-digit-code-approve-connection-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-client-saved-computers-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-client-saved-computers-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-sftp-file-browser-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    411
+   ],
+   [
+    1120,
+    640
+   ],
+   [
+    1520,
+    869
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-sftp-file-browser-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    411
+   ],
+   [
+    1120,
+    640
+   ],
+   [
+    1520,
+    869
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-terminal-dark": {
+  "natural": 1000,
+  "sizes": [
+   [
+    720,
+    432
+   ],
+   [
+    1120,
+    672
+   ],
+   [
+    1520,
+    912
+   ]
+  ],
+  "webp": 1120
+ },
+ "ssh-terminal-light": {
+  "natural": 1000,
+  "sizes": [
+   [
+    720,
+    432
+   ],
+   [
+    1120,
+    672
+   ],
+   [
+    1520,
+    912
+   ]
+  ],
+  "webp": 1120
+ },
+ "start-at-sign-in-login-window-access-dark": {
+  "natural": 434,
+  "sizes": [
+   [
+    434,
+    392
+   ],
+   [
+    868,
+    784
+   ]
+  ],
+  "webp": 868
+ },
+ "start-at-sign-in-login-window-access-light": {
+  "natural": 434,
+  "sizes": [
+   [
+    434,
+    392
+   ],
+   [
+    868,
+    784
+   ]
+  ],
+  "webp": 868
+ },
+ "support-queue-web-console-dark": {
+  "natural": 1200,
+  "sizes": [
+   [
+    720,
+    450
+   ],
+   [
+    1120,
+    700
+   ],
+   [
+    1520,
+    950
+   ]
+  ],
+  "webp": 1120
+ },
+ "support-queue-web-console-light": {
+  "natural": 1200,
+  "sizes": [
+   [
+    720,
+    450
+   ],
+   [
+    1120,
+    700
+   ],
+   [
+    1520,
+    950
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-members-roles-dark": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-members-roles-light": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-policy-rules-dark": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-policy-rules-light": {
+  "natural": 900,
+  "sizes": [
+   [
+    720,
+    492
+   ],
+   [
+    1120,
+    765
+   ],
+   [
+    1520,
+    1039
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-server-web-console-dark": {
+  "natural": 1200,
+  "sizes": [
+   [
+    720,
+    450
+   ],
+   [
+    1120,
+    700
+   ],
+   [
+    1520,
+    950
+   ]
+  ],
+  "webp": 1120
+ },
+ "team-server-web-console-light": {
+  "natural": 1200,
+  "sizes": [
+   [
+    720,
+    450
+   ],
+   [
+    1120,
+    700
+   ],
+   [
+    1520,
+    950
+   ]
+  ],
+  "webp": 1120
+ },
+ "update-remote-desktop-app-dark": {
+  "natural": 640,
+  "sizes": [
+   [
+    640,
+    450
+   ],
+   [
+    1280,
+    900
+   ]
+  ],
+  "webp": 1280
+ },
+ "update-remote-desktop-app-light": {
+  "natural": 640,
+  "sizes": [
+   [
+    640,
+    450
+   ],
+   [
+    1280,
+    900
+   ]
+  ],
+  "webp": 1280
+ },
+ "video-mode-picture-quality-settings-dark": {
+  "natural": 1360,
+  "sizes": [
+   [
+    720,
+    413
+   ],
+   [
+    1120,
+    642
+   ],
+   [
+    1520,
+    872
+   ]
+  ],
+  "webp": 1120
+ },
+ "video-mode-picture-quality-settings-light": {
+  "natural": 1360,
+  "sizes": [
+   [
+    720,
+    413
+   ],
+   [
+    1120,
+    642
+   ],
+   [
+    1520,
+    872
+   ]
+  ],
+  "webp": 1120
+ },
+ "virtual-second-monitor-remote-desktop-dark": {
+  "natural": 2584,
+  "sizes": [
+   [
+    720,
+    201
+   ],
+   [
+    1120,
+    312
+   ],
+   [
+    1520,
+    424
+   ]
+  ],
+  "webp": 1120
+ },
+ "virtual-second-monitor-remote-desktop-light": {
+  "natural": 2584,
+  "sizes": [
+   [
+    720,
+    201
+   ],
+   [
+    1120,
+    312
+   ],
+   [
+    1520,
+    424
+   ]
+  ],
+  "webp": 1120
+ },
+ "vnc-viewer-remote-desktop-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "vnc-viewer-remote-desktop-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ }
+}
