@@ -11,12 +11,12 @@ VNC is an old and simple way to share a screen, and many devices speak it. FluxD
 
 ## Connect to a VNC server
 
-1. Open **Computers → Add computer**.
+1. Open **Computers**. Under **Computers without FluxDesk**, choose **Add computer**.
 2. Enter a name and the address, such as `192.168.1.20`. Add a port if it isn't 5900, as in `192.168.1.20:5901`.
-3. Select it and choose **Open VNC**.
+3. Select it and choose **Open with → VNC**.
 4. Enter the VNC password, or the account name and password if the computer asks for one. FluxDesk doesn't save them.
 
-![The list of saved computers with the button Open VNC](saved-computers-wake-on-lan-vnc "Saved computers. Open VNC works without FluxDesk on the other side.")
+![The list of computers without FluxDesk with the button Open with](saved-computers-wake-on-lan-vnc "Computers without FluxDesk. VNC needs nothing installed from us on the other side.")
 
 A port below 100 counts as a display number, so `192.168.1.20:1` means port 5901.
 
@@ -61,4 +61,4 @@ The viewer was tested with TigerVNC. Other servers, such as macOS Screen Sharing
 
 ## And RDP?
 
-For the Remote Desktop feature of Windows, **Computers → Windows sign-in** opens the Remote Desktop app of your system. FluxDesk also has an RDP client of its own, which the finished packages leave out. You can [include it in your own build](/guides/install/#optional-built-in-rdp-client).
+For the Remote Desktop feature of Windows, **Open with → Windows Remote Desktop app** opens the one of your system. FluxDesk also has an RDP client of its own, which the finished packages leave out. You can [include it in your own build](/guides/install/#optional-built-in-rdp-client).

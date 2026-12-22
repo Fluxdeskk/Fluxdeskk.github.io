@@ -22,14 +22,14 @@ Microsoft's Windows App for Mac connects to the Remote Desktop feature of Window
 ## Set up the PC
 
 1. [Install FluxDesk on Windows](/docs/install-windows/) and open it.
-2. Open **Share**, choose the displays and turn on **Keyboard and mouse**. Turn on **System audio** to hear the PC, and **File sharing** to move files.
-3. Choose **Create invitation** and send yourself the link.
+2. On **Home**, select **Use this computer**. This includes sound and files.
+3. Choose **Show code**. A code with 12 digits appears.
 
 ## Connect from the Mac
 
 1. [Install FluxDesk on the Mac](/docs/install-mac/). To control another computer it needs no Screen Recording or Accessibility permission.
-2. Paste the link under **Connect**.
-3. Compare the six digits. On the PC, check **Always allow this device to connect** for your own Mac, then choose **Allow connection**.
+2. Type the code under **Connect to a computer** and choose **Connect**.
+3. Compare the six digits. On the PC, check **Always let this computer in** for your own Mac, then choose **Allow**.
 
 ![A remote computer in a window on a Mac, with the session menu open](remote-session-controls "The session menu with the Mac shortcuts. Command+Option+M opens it.")
 
@@ -44,7 +44,7 @@ Microsoft's Windows App for Mac connects to the Remote Desktop feature of Window
 
 ## Get past the lock screen and administrator prompts
 
-Windows doesn't let ordinary apps touch the lock screen or its administrator prompts. If you want to reach the PC after a restart, set up **access before sign-in** once while you are there: **Settings → Startup and sign-in → Set up access before sign-in**. Your Mac can then sign in to Windows, answer prompts and use programs that run as administrator. See [unattended access](/docs/unattended-access/).
+Windows doesn't let ordinary apps touch the lock screen or its administrator prompts. If you want to reach the PC after a restart, set up **access before sign-in** once while you are there: **Settings → Access → Startup and sign-in → Set up…**. Your Mac can then sign in to Windows, answer prompts and use programs that run as administrator. See [unattended access](/docs/unattended-access/).
 
 ## Move files between the two
 

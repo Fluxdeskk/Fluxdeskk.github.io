@@ -11,7 +11,7 @@ Classic remote desktop waits for connections on a fixed port. To use it from out
 
 ## How two computers find each other
 
-1. The invitation holds the host's one-time key and a secret. It also says which relay both sides meet at.
+1. You type a code, or paste a link. Both computers work out a shared secret from it and know which relay to meet at. No server keeps a list of codes.
 2. Both computers contact that relay from the inside, as a browser contacts a website. No port has to be open for this.
 3. They try to reach each other directly, on the local network first and then through both routers.
 4. If a direct way exists, the session uses it. If not, the relay passes the encrypted data on.
@@ -22,7 +22,7 @@ Terminals and file copies can take the same way. See [SSH without an open port](
 
 ## Direct or through a server?
 
-Open **Performance** in the session menu, or press **Ctrl+Alt+S**. The top right corner shows the way your session takes.
+The session menu shows the way at the top. For more, open **Performance** or press **Ctrl+Alt+S**.
 
 ![The performance panel shows Direct as the route, with delay and frame rate](remote-desktop-latency-graph "Direct means nothing sits in between. The numbers here are examples.")
 
@@ -48,20 +48,31 @@ With your own list, only those servers are used, even if they fail.
 
 ## Choose the way yourself
 
-Under **Share → Connection** you decide how a link may be used.
+Under **Share → How they connect** you decide how a code or link may be used.
 
 | Choice | Use it when |
 |---|---|
-| **Automatic** | You want it to work everywhere. This is the default. |
+| **Any network (recommended)** | You want it to work everywhere. This is the default. |
 | **Same network only** | Both computers are in one network, or have no internet at all. Nothing leaves the network. |
-| **Internet link** | You don't want your local addresses in the link. |
+| **Only over the internet** | You don't want your local addresses in the link. |
 
-To rule out the internet completely, turn off **Settings → Allow internet connections**.
+To rule out the internet completely, turn off **Settings → Connection → Connect over the internet**.
 
-![Settings with the option Allow internet connections](video-mode-picture-quality-settings "One switch keeps all personal connections on your own network.")
+## Check your connection
+
+Choose **Settings → Connection → Check now**. FluxDesk finds out whether other computers can reach this one, and what is in the way if not. Do this on both sides if they don't find each other.
+
+![The connection check with its result](check-remote-connection "The check says in plain words what works. Here, internet connections are turned off.")
+
+| Result | Meaning |
+|---|---|
+| **Everything is ready** | Other computers can reach this one from any network. |
+| **Ready, over a relay** | It works, but this network blocks direct connections. It may be a little slower. |
+| **Ready on this network only** | The internet didn't answer. Computers in the same network can still connect. |
+| **This network wants you to sign in** | Open a web page and sign in first, as in a hotel. |
 
 ## When a network blocks it
 
 Some offices and hotels block UDP, which direct connections need. The session then uses the relay over HTTPS and is slower. If the relay is blocked as well, ask the network's administrator, or use a phone hotspot.
 
-If you already have a VPN such as WireGuard or Tailscale, you can use it with FluxDesk too. Choose the VPN's adapter under **Connection** if it is listed.
+If you already have a VPN such as WireGuard or Tailscale, you can use it with FluxDesk too. Choose **Only through** and the VPN's adapter under **How they connect** if it is listed.

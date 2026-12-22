@@ -41,13 +41,13 @@ Get-FileHash .\<<windows-x64-full>>
 
 ## Share this PC
 
-Open **Share**, choose the display and the permissions, then **Create invitation**. [Control another computer](/docs/getting-started/) shows every step.
+On **Home**, choose **Show code** and type the code on the other computer. [Control another computer](/docs/getting-started/) shows every step.
 
-![The Share page in FluxDesk with display, connection and permission choices](share-screen-remote-control-settings "Share works the same on every system. This picture is from a Mac.")
+![The Home page of FluxDesk with Show code and a field for a code](connect-to-remote-computer "Home looks the same on every system. This picture is from a Mac.")
 
 ## Reach the sign-in screen
 
-An ordinary share ends when you lock the PC. To connect to a locked PC, or after a restart, choose **Settings → Startup and sign-in → Set up access before sign-in** and approve the Windows prompt as an administrator. FluxDesk then adds a Windows service, and only devices you allowed before can use it. [Unattended access](/docs/unattended-access/) has the details.
+An ordinary share ends when you lock the PC. To connect to a locked PC, or after a restart, open **Settings → Access**, choose **Set up…** beside **Startup and sign-in**, then **Set up access before sign-in**, and approve the Windows prompt as an administrator. FluxDesk then adds a Windows service, and only devices you allowed before can use it. [Unattended access](/docs/unattended-access/) has the details.
 
 ## Programs that run as administrator
 
@@ -59,10 +59,10 @@ Two signed drivers are in the folder: one for [virtual screens](/docs/virtual-di
 
 ## Start and updates
 
-FluxDesk opens in the background when you sign in to Windows, so your own devices can reach the PC. Turn this off under **Settings → Startup and sign-in** if you don't want it. New versions install from inside the app. See [updates](/docs/updates/).
+FluxDesk opens in the background when you sign in to Windows, so your own devices can reach the PC. Turn this off with **Settings → General → Open when I sign in** if you don't want it. New versions install from inside the app. See [updates](/docs/updates/).
 
 ## Remove FluxDesk
 
-1. Open **Settings → Startup and sign-in**. Clear **Open FluxDesk when I sign in**. If you set up access before sign-in, choose **Turn off**, which removes the service and its firewall rule.
+1. Turn off **Settings → General → Open when I sign in**. If you set up access before sign-in, choose **Turn off** under **Settings → Access → Startup and sign-in**. This removes the service and its firewall rule.
 2. Quit FluxDesk from its icon near the clock.
 3. Delete the folder.

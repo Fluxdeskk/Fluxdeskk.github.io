@@ -13,7 +13,7 @@ It is off until you turn it on.
 
 ## Set it up
 
-1. In FluxDesk, open **Settings → AI agents** and turn on **Allow AI agents**.
+1. In FluxDesk, open **Settings → Access**, choose **Set up…** beside **AI agents** and turn on **Allow AI agents**.
 2. Choose your agent under **Connect an agent** and choose **Copy**.
 3. Run the command once in a terminal, or put the text into the file FluxDesk names.
 
@@ -29,7 +29,7 @@ Codex, Cursor, VS Code, Gemini CLI, Claude Desktop, Windsurf, Zed, GitHub Copilo
 
 ## Try it
 
-Save the other computer first, with [unattended access](/docs/unattended-access/), so the agent can connect without a link. Then ask, for example:
+Save the other computer first, with [unattended access](/docs/unattended-access/), so the agent can connect without a code. Then ask, for example:
 
 - *Connect to Office PC in FluxDesk and tell me which updates are waiting.*
 - *Open the installer in Downloads on the test machine and take a screenshot of each step.*

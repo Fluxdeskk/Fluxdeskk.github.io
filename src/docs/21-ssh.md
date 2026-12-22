@@ -9,7 +9,7 @@
 ---
 ## Connect to any SSH server
 
-Choose **SSH** in the main window, or type a command where you would paste a link:
+Choose **SSH** in the sidebar, or type a command into the field for the code on **Home**:
 
 ```sh
 ssh -p 2222 -L 8080:intranet:80 me@server.example.org
@@ -48,7 +48,7 @@ If the key of a server changed, FluxDesk stops before it sends anything.
 
 ## When the connection drops
 
-FluxDesk connects again by itself and opens new shells. A command that was running isn't started twice. Use `tmux` or `screen` on the server for work that must go on.
+FluxDesk connects again by itself and opens new shells. If a server stops answering, a notice says so and offers **Connect again**. If a terminal shows odd characters, use **More → Reset terminal**. A command that was running isn't started twice. Use `tmux` or `screen` on the server for work that must go on.
 
 ## Shortcuts in the terminal
 

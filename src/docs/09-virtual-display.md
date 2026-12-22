@@ -11,7 +11,7 @@ A virtual screen behaves like a real monitor. You can drag windows onto it, and 
 
 ## Add a screen
 
-1. Connect with **Keyboard and mouse** allowed.
+1. Connect with **Use this computer** allowed.
 2. Open the session menu and choose **Displays → Add virtual screen**.
 3. If you have several monitors, choose the one where the new window should open.
 
@@ -28,7 +28,7 @@ A session can have up to four. Each opens to the right of the last at 1920 × 10
 A computer without a monitor often has no usable screen at all, or a small one it chose by itself. People buy HDMI dummy plugs to work around that. A virtual screen does the same without hardware.
 
 - **Mac mini or Mac Studio.** macOS keeps a placeholder screen when no monitor is attached. FluxDesk shows it and lets you add virtual screens beside it. The picture may pause for less than a second when you add the first one.
-- **Windows PC.** The first virtual screen needs an administrator once. Do this before you unplug the monitor: **Settings → Startup and sign-in → Set up virtual screens**. After that, screens open without a prompt.
+- **Windows PC.** The first virtual screen needs an administrator once. Do this before you unplug the monitor: **Settings → Access → Startup and sign-in → Set up… → Set up virtual screens**. After that, screens open without a prompt.
 - **Linux.** On X11 with RandR 1.5 or newer. A machine that never starts a desktop has nothing to share.
 
 Set up [unattended access](/docs/unattended-access/) while a monitor is still connected. You need to see the approval once.

@@ -1,8 +1,8 @@
 {
-  "path": "docs/updates/", "group": "Get started", "crumb": "Updates", "icon": "down",
+  "path": "docs/updates/", "group": "Get started", "crumb": "Updates and settings", "icon": "down",
   "title": "How to Update FluxDesk on Windows, Mac and Linux | FluxDesk",
   "description": "Update FluxDesk with one click on Windows, macOS and Linux. What stays, how each update is checked, and how to turn off the automatic check.",
-  "heading": "Update FluxDesk",
+  "heading": "Update FluxDesk and make it yours",
   "lead": "One click, one restart. Your settings and saved devices stay.",
   "related": ["docs/unattended-access/", "docs/troubleshooting/", "docs/install-windows/"]
 }
@@ -17,7 +17,7 @@ FluxDesk looks for a new version a few times a day. When there is one, **Update 
 
 ![The updates window in FluxDesk](update-remote-desktop-app "The updates window shows what is new before you install it. The text here is an example.")
 
-Computers with [saved access](/docs/unattended-access/) connect again by themselves after a few seconds. Someone who came with an invitation needs a new one. Update both computers, because new features need the same version on each side.
+Computers with [saved access](/docs/unattended-access/) connect again by themselves after a few seconds. Someone who came with a code needs a new one. Update both computers, because new features need the same version on each side.
 
 ## How each system handles it
 
@@ -36,10 +36,16 @@ If you set up access before sign-in, or at the login window of a Mac, choose **F
 - A file that doesn't match its checksum is never installed.
 - If the new version doesn't start, the earlier one comes back by itself and tells you.
 
+## Another language, larger text or a dark window
+
+FluxDesk speaks 22 languages and starts in the one of your system. Change it under **Settings → General → Language**. **Appearance** in the same place switches between light and dark. **Settings → Accessibility** makes the text larger and the contrast stronger.
+
+![General settings with appearance and language](app-language-dark-mode-settings "General settings: appearance, language and start at sign-in.")
+
 ## Turn off the check
 
-Clear **Check automatically** in the updates window. GitHub sees your IP address and your version when FluxDesk looks for updates, as with any download.
+Clear **Check automatically** in the updates window. FluxDesk also doesn't look while **Connect over the internet** is off. GitHub sees your IP address and your version when FluxDesk looks for updates, as with any download.
 
 ## Usage statistics are your choice
 
-At the first start, FluxDesk asks whether it may count you. If you agree, it reports the version, the system and the processor type, at most once a day. It never sends names, computers, files or anything about your sessions. If you don't agree, it sends nothing. Change your answer under **Settings → Share anonymous usage statistics**.
+At the first start, FluxDesk asks whether it may count you. If you agree, it reports the version, the system and the processor type, at most once a day. It never sends names, computers, files or anything about your sessions. If you don't agree, it sends nothing. Change your answer under **Settings → General → Share anonymous usage statistics**.

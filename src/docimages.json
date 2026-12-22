@@ -36,37 +36,37 @@
   "webp": 1120
  },
  "allowed-devices-remove-access-dark": {
-  "natural": 1360,
+  "natural": 1240,
   "sizes": [
    [
     720,
-    413
+    430
    ],
    [
     1120,
-    642
+    668
    ],
    [
     1520,
-    872
+    907
    ]
   ],
   "webp": 1120
  },
  "allowed-devices-remove-access-light": {
-  "natural": 1360,
+  "natural": 1240,
   "sizes": [
    [
     720,
-    413
+    430
    ],
    [
     1120,
-    642
+    668
    ],
    [
     1520,
-    872
+    907
    ]
   ],
   "webp": 1120
@@ -103,6 +103,186 @@
    [
     1520,
     977
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-connect-with-code-dark": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-connect-with-code-light": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-remote-session-dark": {
+  "natural": 986,
+  "sizes": [
+   [
+    720,
+    369
+   ],
+   [
+    1120,
+    575
+   ],
+   [
+    1520,
+    780
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-remote-session-light": {
+  "natural": 986,
+  "sizes": [
+   [
+    720,
+    369
+   ],
+   [
+    1120,
+    575
+   ],
+   [
+    1520,
+    780
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-saved-computers-dark": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-saved-computers-light": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-session-menu-dark": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "android-session-menu-light": {
+  "natural": 987,
+  "sizes": [
+   [
+    720,
+    719
+   ],
+   [
+    1120,
+    1119
+   ],
+   [
+    1520,
+    1518
+   ]
+  ],
+  "webp": 1120
+ },
+ "app-language-dark-mode-settings-dark": {
+  "natural": 1240,
+  "sizes": [
+   [
+    720,
+    430
+   ],
+   [
+    1120,
+    668
+   ],
+   [
+    1520,
+    907
+   ]
+  ],
+  "webp": 1120
+ },
+ "app-language-dark-mode-settings-light": {
+  "natural": 1240,
+  "sizes": [
+   [
+    720,
+    430
+   ],
+   [
+    1120,
+    668
+   ],
+   [
+    1520,
+    907
    ]
   ],
   "webp": 1120
@@ -170,6 +350,34 @@
    ]
   ],
   "webp": 1120
+ },
+ "check-remote-connection-dark": {
+  "natural": 480,
+  "sizes": [
+   [
+    480,
+    375
+   ],
+   [
+    960,
+    750
+   ]
+  ],
+  "webp": 960
+ },
+ "check-remote-connection-light": {
+  "natural": 480,
+  "sizes": [
+   [
+    480,
+    375
+   ],
+   [
+    960,
+    750
+   ]
+  ],
+  "webp": 960
  },
  "connect-to-remote-computer-dark": {
   "natural": 1120,
@@ -244,32 +452,32 @@
   "webp": 1120
  },
  "invite-more-viewers-dark": {
-  "natural": 683,
+  "natural": 688,
   "sizes": [
    [
-    683,
-    495
+    688,
+    520
    ],
    [
-    1366,
-    990
+    1376,
+    1040
    ]
   ],
-  "webp": 1366
+  "webp": 1376
  },
  "invite-more-viewers-light": {
-  "natural": 683,
+  "natural": 688,
   "sizes": [
    [
-    683,
-    495
+    688,
+    520
    ],
    [
-    1366,
-    990
+    1376,
+    1040
    ]
   ],
-  "webp": 1366
+  "webp": 1376
  },
  "join-team-workspace-dark": {
   "natural": 900,
@@ -307,6 +515,34 @@
   ],
   "webp": 1120
  },
+ "mac-screen-recording-accessibility-permission-dark": {
+  "natural": 480,
+  "sizes": [
+   [
+    480,
+    453
+   ],
+   [
+    960,
+    906
+   ]
+  ],
+  "webp": 960
+ },
+ "mac-screen-recording-accessibility-permission-light": {
+  "natural": 480,
+  "sizes": [
+   [
+    480,
+    453
+   ],
+   [
+    960,
+    906
+   ]
+  ],
+  "webp": 960
+ },
  "mcp-server-ai-agents-setup-dark": {
   "natural": 640,
   "sizes": [
@@ -336,32 +572,32 @@
   "webp": 1280
  },
  "offline-help-search-dark": {
-  "natural": 570,
+  "natural": 600,
   "sizes": [
    [
-    570,
-    620
+    600,
+    660
    ],
    [
-    1140,
-    1240
+    1200,
+    1320
    ]
   ],
-  "webp": 1140
+  "webp": 1200
  },
  "offline-help-search-light": {
-  "natural": 570,
+  "natural": 600,
   "sizes": [
    [
-    570,
-    620
+    600,
+    660
    ],
    [
-    1140,
-    1240
+    1200,
+    1320
    ]
   ],
-  "webp": 1140
+  "webp": 1200
  },
  "privacy-mode-permission-dark": {
   "natural": 1120,
@@ -399,52 +635,16 @@
   ],
   "webp": 1120
  },
- "private-invitation-link-dark": {
-  "natural": 1120,
-  "sizes": [
-   [
-    720,
-    463
-   ],
-   [
-    1120,
-    720
-   ],
-   [
-    1520,
-    977
-   ]
-  ],
-  "webp": 1120
- },
- "private-invitation-link-light": {
-  "natural": 1120,
-  "sizes": [
-   [
-    720,
-    463
-   ],
-   [
-    1120,
-    720
-   ],
-   [
-    1520,
-    977
-   ]
-  ],
-  "webp": 1120
- },
  "quick-find-tools-dark": {
   "natural": 530,
   "sizes": [
    [
     530,
-    341
+    351
    ],
    [
     1060,
-    682
+    702
    ]
   ],
   "webp": 1060
@@ -454,47 +654,47 @@
   "sizes": [
    [
     530,
-    341
+    351
    ],
    [
     1060,
-    682
+    702
    ]
   ],
   "webp": 1060
  },
  "recent-computers-online-status-dark": {
-  "natural": 1120,
+  "natural": 900,
   "sizes": [
    [
     720,
-    463
+    148
    ],
    [
     1120,
-    720
+    230
    ],
    [
     1520,
-    977
+    312
    ]
   ],
   "webp": 1120
  },
  "recent-computers-online-status-light": {
-  "natural": 1120,
+  "natural": 900,
   "sizes": [
    [
     720,
-    463
+    148
    ],
    [
     1120,
-    720
+    230
    ],
    [
     1520,
-    977
+    312
    ]
   ],
   "webp": 1120
@@ -636,32 +836,32 @@
   "webp": 1120
  },
  "session-options-limits-watermark-dark": {
-  "natural": 484,
+  "natural": 486,
   "sizes": [
    [
-    484,
-    597
+    486,
+    620
    ],
    [
-    968,
-    1194
+    972,
+    1240
    ]
   ],
-  "webp": 968
+  "webp": 972
  },
  "session-options-limits-watermark-light": {
-  "natural": 484,
+  "natural": 486,
   "sizes": [
    [
-    484,
-    597
+    486,
+    620
    ],
    [
-    968,
-    1194
+    972,
+    1240
    ]
   ],
-  "webp": 968
+  "webp": 972
  },
  "session-tools-privacy-power-menu-dark": {
   "natural": 1280,
@@ -695,6 +895,42 @@
    [
     1520,
     855
+   ]
+  ],
+  "webp": 1120
+ },
+ "share-code-12-digits-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "share-code-12-digits-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
    ]
   ],
   "webp": 1120
@@ -884,11 +1120,11 @@
   "sizes": [
    [
     434,
-    392
+    426
    ],
    [
     868,
-    784
+    852
    ]
   ],
   "webp": 868
@@ -898,14 +1134,50 @@
   "sizes": [
    [
     434,
-    392
+    426
    ],
    [
     868,
-    784
+    852
    ]
   ],
   "webp": 868
+ },
+ "stop-sharing-switch-to-only-watching-dark": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
+ },
+ "stop-sharing-switch-to-only-watching-light": {
+  "natural": 1120,
+  "sizes": [
+   [
+    720,
+    463
+   ],
+   [
+    1120,
+    720
+   ],
+   [
+    1520,
+    977
+   ]
+  ],
+  "webp": 1120
  },
  "support-queue-web-console-dark": {
   "natural": 1200,
@@ -1056,11 +1328,11 @@
   "sizes": [
    [
     640,
-    450
+    486
    ],
    [
     1280,
-    900
+    972
    ]
   ],
   "webp": 1280
@@ -1070,47 +1342,47 @@
   "sizes": [
    [
     640,
-    450
+    486
    ],
    [
     1280,
-    900
+    972
    ]
   ],
   "webp": 1280
  },
  "video-mode-picture-quality-settings-dark": {
-  "natural": 1360,
+  "natural": 1240,
   "sizes": [
    [
     720,
-    413
+    430
    ],
    [
     1120,
-    642
+    668
    ],
    [
     1520,
-    872
+    907
    ]
   ],
   "webp": 1120
  },
  "video-mode-picture-quality-settings-light": {
-  "natural": 1360,
+  "natural": 1240,
   "sizes": [
    [
     720,
-    413
+    430
    ],
    [
     1120,
-    642
+    668
    ],
    [
     1520,
-    872
+    907
    ]
   ],
   "webp": 1120

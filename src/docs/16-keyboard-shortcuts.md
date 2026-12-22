@@ -14,7 +14,7 @@ Your own Windows keeps this combination for itself, so it never reaches the othe
 Windows only accepts it from trusted programs. The entry is there when the PC you control has one of these:
 
 - [Access before sign-in](/docs/unattended-access/#3-reach-it-before-anyone-signs-in) is set up. This is the usual way.
-- Its administrator permits it and **Allow Ctrl+Alt+Del with keyboard control** is on under **Startup and sign-in**.
+- Its administrator permits it and **Allow Ctrl+Alt+Del with keyboard control** is on under **Settings → Access → Startup and sign-in**.
 
 If the remote computer itself shows another Remote Desktop window, click into that window and choose **Ctrl+Alt+Del in Remote Desktop**. Only need the Task Manager? Right-click the taskbar of the remote computer and choose it there.
 
@@ -63,7 +63,7 @@ The keyboard sets itself up. FluxDesk knows which computer and keyboard is on ea
 Copy text or a picture on one computer and paste it on the other. There is nothing to set up.
 
 - **Text** can have up to 4 MiB, and **pictures** up to 40 megapixels.
-- **Files** you copy on your computer can be pasted into the remote window, if file sharing is on. See [file transfer](/docs/file-transfer/).
+- **Files** you copy on your computer can be pasted into the remote window, if files are allowed. See [file transfer](/docs/file-transfer/).
 - **Several computers** at once work too. Copy on one remote computer and paste on another.
 - **Passwords** from a password manager are only sent when you paste them, not when you copy them. FluxDesk can't recognize every secret, so turn off **Sync new text both ways** in the session tools before you copy something private by hand.
 

@@ -13,9 +13,9 @@ Privacy mode darkens every display of the other computer and blocks its keyboard
 
 First, allow it once on the computer you want to reach:
 
-1. Open **Share** and turn on **Keyboard and mouse**.
-2. Choose **More → Privacy mode**.
-3. Create the invitation and approve your device. Check **Always allow this device to connect** to keep the permission for later visits.
+1. Open **Share** and turn on **Mouse and keyboard**.
+2. Turn on **More → Privacy mode**.
+3. Choose **Show code**, connect and approve your device. Check **Always let this computer in** to keep the permission for later visits.
 
 ![The More menu on the Share page with Privacy mode](privacy-mode-permission "Privacy mode is a permission of its own. This picture is from a Mac.")
 

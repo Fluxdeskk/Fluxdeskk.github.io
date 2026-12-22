@@ -35,19 +35,23 @@ You only need these to **share** this Mac. To control other computers from it, s
 | Accessibility | Keyboard and mouse from the viewer | The viewer can only watch |
 | Microphone | Sending your voice, if you turn it on | No sound from your microphone |
 
-macOS asks the first time FluxDesk needs one. You find them later under **System Settings → Privacy & Security**. If a permission is on and FluxDesk still says it is missing, quit FluxDesk and open it again.
+The first time you choose **Show code**, FluxDesk guides you through this. Choose **Open settings** beside **Show this screen** and beside **Use the mouse and keyboard**, and turn FluxDesk on in the window that opens. FluxDesk notices by itself. Then choose **Continue**.
+
+![One step before you share: the two permissions with a button for each](mac-screen-recording-accessibility-permission "FluxDesk shows what is still missing.")
+
+If macOS offers to quit and reopen FluxDesk, accept it. To share without control, allow only the first one and choose **Only let them watch**. You find both later under **System Settings → Privacy & Security**.
 
 ## Share this Mac
 
-Open **Share**, pick a display, turn on **Keyboard and mouse** if you want control, and choose **Create invitation**.
+On **Home**, choose **Show code** and type the 12 digits on the other computer. [Control another computer](/docs/getting-started/) shows every step. To pick the screens and permissions one by one, choose **Options**.
 
-![The Share page on a Mac with keyboard and mouse control turned on](share-screen-remote-control-settings "The Share page on a Mac. Control stays off until you turn it on.")
+![The Share page on a Mac with screens and permissions](share-screen-remote-control-settings "The Share page on a Mac.")
 
 Some apps protect their content, such as films in a streaming app. Those areas appear black for the viewer. That is macOS, not a fault.
 
 ## Reach the Mac after you log out
 
-FluxDesk opens in the background when you sign in. You can turn that off under **Settings → Startup and sign-in**. In the same place you can set up access at the login window.
+FluxDesk opens in the background when you sign in. The switch is **Settings → General → Open when I sign in**. To reach the Mac at its login window, open **Settings → Access** and choose **Set up…** beside **Startup and sign-in**.
 
 ![Startup options on a Mac: open at sign-in and set up access at the login window](start-at-sign-in-login-window-access "Startup and sign-in on a Mac. Login window access needs an administrator once.")
 
@@ -55,6 +59,6 @@ After a restart, a Mac with FileVault shows its unlock screen before any app can
 
 ## Remove FluxDesk
 
-1. Open **Settings → Startup and sign-in** and clear **Open FluxDesk when I sign in**. If you set up login window access, choose **Turn off**.
+1. Turn off **Settings → General → Open when I sign in**. If you set up login window access, choose **Turn off** under **Settings → Access → Startup and sign-in**.
 2. Quit FluxDesk.
 3. Move it from **Applications** to the Trash.

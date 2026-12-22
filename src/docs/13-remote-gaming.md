@@ -10,12 +10,12 @@
 ## Set up the gaming PC
 
 1. Use the **Full** package on both computers. Lite has no hardware video.
-2. On the PC with the games, open **Settings** and choose **Motion**. It sends video straight from the graphics card, with NVIDIA, AMD or Intel.
-3. Set **Frame rate** to 60 or 120, and **Resolution** to 1080p for a start.
-4. Open **Share**, turn on **Keyboard and mouse** and **System audio**, then **More → Gamepads**.
-5. Choose **Create invitation** and [connect](/docs/getting-started/).
+2. On the PC with the games, open **Settings → Picture** and choose **Smooth**. It sends video straight from the graphics card, with NVIDIA, AMD or Intel.
+3. Set **Pictures per second** to 60 or 120, and **Picture size** to 1080p for a start.
+4. Open **Share**, select **Use this computer**, then turn on **More → Gamepads**.
+5. Choose **Show code** and [connect](/docs/getting-started/).
 
-![Settings with the video modes Motion, Studio, Lossless and Weave](video-mode-picture-quality-settings "Choose Motion for games. Weave is made for text and everyday work.")
+![Picture settings with the choices Balanced, Smooth, Fine detail and Exact colors](video-mode-picture-quality-settings "Choose Smooth for games. Balanced is made for text and everyday work.")
 
 Run games in a borderless window. Exclusive full screen can interrupt the picture.
 
@@ -48,7 +48,7 @@ The delay depends mostly on the distance. In your own home it can be small enoug
 
 ## HDR
 
-If the PC or Mac shows HDR, **Motion** sends 10-bit color with H.265. A Windows display in HDR mode shows it as HDR. Everything else shows it as matching ordinary color. The graphics card has to encode 10-bit H.265, as most recent ones do. Turn it off with **Sessions → HDR color**.
+If the PC or Mac shows HDR, **Smooth** sends 10-bit color with H.265. A Windows display in HDR mode shows it as HDR. Everything else shows it as matching ordinary color. The graphics card has to encode 10-bit H.265, as most recent ones do. Turn it off with **Sessions → HDR color**.
 
 ## Pens for drawing
 
@@ -58,4 +58,4 @@ Pressure, tilt, rotation and the eraser of your pen reach drawing programs on a 
 
 - Some games with anti-cheat software may refuse remote input or a virtual gamepad. FluxDesk doesn't try to get around that.
 - Films in protected players can stay black.
-- There is no FluxDesk app for phones or TVs yet.
+- There is no FluxDesk app for TVs or iPhones. The [Android app](/docs/android/) has no gamepads yet.

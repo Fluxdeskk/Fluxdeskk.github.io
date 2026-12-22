@@ -9,7 +9,7 @@
 ---
 ## Turn it on
 
-On the host, turn on **Share → File sharing** before you create the invitation. It works in both directions. For a saved device, also check **Always allow this device to connect** at the approval, and files are ready on every later visit.
+Files are on when you select **Use this computer** before you show the code. They go in both directions. The switch is **Share → Copy files both ways**. For a saved device, check **Always let this computer in** at the approval, and files are ready on every later visit.
 
 ## Drag and drop
 

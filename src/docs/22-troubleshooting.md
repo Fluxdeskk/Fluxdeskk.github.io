@@ -16,12 +16,12 @@ Two things help in most cases: use the same version of FluxDesk on both computer
 | All of it, from a Mac | Screen Recording is off | Allow it under **System Settings → Privacy & Security**, then quit and reopen FluxDesk |
 | All of it, from a Mac or PC | [Privacy mode](/docs/privacy-mode/) is on, or the display sleeps | Turn off **Sessions → Privacy mode**, or move the mouse to wake the display |
 | One window only | The app protects its content, such as films | Nothing can be done from outside |
-| After you switched displays | The display changed or was unplugged | Share again with a new invitation |
+| After you switched displays | The display changed or was unplugged | Share again with a new code |
 | A computer without a monitor | There is no real display | [Add a virtual screen](/docs/virtual-display/) |
 
 ## I can see, but the mouse and keyboard do nothing
 
-1. **Was control allowed?** The session menu says **Control** or **View only** at the top. For control, the host turns on **Keyboard and mouse** and makes a new link.
+1. **Was control allowed?** The session menu says **Control** or **View only** at the top. For control, the host selects **Use this computer** and shows a new code.
 2. **On a Mac host,** allow Accessibility under **Privacy & Security**.
 3. **On a Linux host with Wayland,** only viewing is possible. Use an [X11 session](/docs/install-linux/#x11-or-wayland).
 4. **Only in one Windows program?** It runs as administrator. Choose **Sessions → Request administrator access…**.
@@ -33,20 +33,24 @@ Two things help in most cases: use the same version of FluxDesk on both computer
 - It is off or asleep. Change its power settings, or [wake it](/docs/unattended-access/#wake-a-sleeping-computer).
 - FluxDesk is closed there, or nobody has signed in since the last restart. See [unattended access](/docs/unattended-access/#3-reach-it-before-anyone-signs-in).
 - It is already in a session. It serves one saved device at a time.
-- It has no internet, or **Allow internet connections** is off.
+- It has no internet, or **Settings → Connection → Connect over the internet** is off. **Check now** in the same place [tells you more](/docs/no-port-forwarding/#check-your-connection).
 
-**No access** means the computer removed your device. **Displays changed** means a shared display is gone or has another size. Both need a new invitation.
+**No access** means the computer removed your device. **Displays changed** means a shared display is gone or has another size. Choose **Enter new code** and use a new code from that computer.
 
-## The link doesn't work
+## The code doesn't work
 
-- An unused link expires after ten minutes at most, and stops working when the session ends. Make a new one.
-- Four people are connected already. That is the most one link allows.
-- Copy the whole link. Some chat apps cut it or add characters.
-- **Same network only** links don't work from outside. Choose **Automatic**.
+| FluxDesk says | What to do |
+|---|---|
+| **This code has a typo.** | Compare it with the other screen. |
+| **No computer shows that code right now.** | Check that the code is still on the other screen, or choose **Show code** there again. |
+| **Nothing on this network shows that code.** | Connections over the internet are off, so both computers must be in the same network. |
+| **This computer has no internet connection** | Connect to a network, then choose **Try again**. |
+
+A code ends after ten minutes, or when someone chooses **Cancel**. At most four people can use one code at the same time. If you use a link instead, copy all of it, because some chat apps cut it.
 
 ## The six digits are different
 
-Choose **Decline** and make a new link. If they differ again, somebody may be in between. Don't connect over this network.
+Choose **Decline** and show a new code. If they differ again, somebody may be in between. Don't connect over this network.
 
 ## It is slow, or the picture stutters
 
@@ -58,8 +62,8 @@ The packages aren't signed by a known publisher yet, so both systems stop them o
 
 ## No sound
 
-- The host turns on **System audio** before the invitation. A Linux host can't send its system sound.
-- Saved devices connect without sound. Use an invitation when you need it.
+- **Use this computer** includes sound. The switch is **Share → Sound from this computer**. A Linux host can't send its system sound.
+- Saved devices connect without sound. Use a code when you need it.
 - Check that **Mute audio** isn't on in the session menu.
 
 ## Still stuck?

@@ -53,9 +53,9 @@ The tarballs are made on Ubuntu 26.04 and use the Qt, OpenSSL and FFmpeg of the 
 
 ## Share a Linux computer
 
-Open **Share**, pick a display and choose **Create invitation**, as on [any other system](/docs/getting-started/). On Wayland your desktop asks which screen to share after you accept the viewer. For that it needs PipeWire and a screen capture portal, which GNOME and KDE Plasma bring with them.
+On **Home**, choose **Show code** and type the code on the other computer, as on [any other system](/docs/getting-started/). On Wayland your desktop asks which screen to share after you accept the viewer. For that it needs PipeWire and a screen capture portal, which GNOME and KDE Plasma bring with them.
 
-![The Share page with display and permission choices](share-screen-remote-control-settings "The Share page is the same on every system. This picture is from a Mac.")
+![The Home page with Show code and a field for a code](connect-to-remote-computer "Home is the same on every system. This picture is from a Mac.")
 
 ## What doesn't work on Linux yet
 

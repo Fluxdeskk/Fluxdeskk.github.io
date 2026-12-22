@@ -9,9 +9,9 @@
 ---
 ## Share more than one display
 
-On the host, check every display you want under **Share → Displays** before you create the invitation. The viewer gets one window for each. A saved device sees the same displays on every visit.
+On the host, choose every display you want under **Share → Screens** before you show the code. The viewer gets one window for each. A saved device sees the same displays on every visit.
 
-If a display is later unplugged or changes its size, the host turns the saved device away and asks for a new invitation. This way nobody sees a screen you didn't choose.
+If a display is later unplugged or changes its size, the host turns the saved device away and asks for a new code. This way nobody sees a screen you didn't choose.
 
 ## Arrange the windows
 
@@ -30,7 +30,7 @@ On a Mac, use Command+Option instead of Ctrl+Alt.
 
 ![The Displays menu with options to add, move and select displays](add-virtual-screen-menu "With several displays, each one has an entry here.")
 
-To always open sessions on the same monitor, choose it under **Settings → Open sessions on**.
+To always open sessions on the same monitor, choose it under **Settings → General → Open windows on**.
 
 ## Move windows between displays
 
@@ -46,7 +46,7 @@ A 4K display in a small window is hard to read. Open **Displays → Resolution**
 
 ![The resolution menu lists the modes of the remote display](change-remote-resolution "The modes come from the other computer's display.")
 
-The person there is asked first. For your own devices, turn on **Allow display changes** under **Settings → Allowed devices** on the host. The old mode comes back when the session ends.
+The person there is asked first. For your own devices, turn on **Allow display changes** on the host, under **Settings → Access → Change**. The old mode comes back when the session ends.
 
 You can also leave the resolution alone and change only the view: **Fit entire display**, **Fill window** or **Actual pixels** under **Video settings**.
 

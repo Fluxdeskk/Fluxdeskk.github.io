@@ -9,7 +9,7 @@
 ---
 ## Print on the printer beside you
 
-1. On the host, turn on **Share → File sharing** before you create the invitation.
+1. On the host, select **Use this computer** before you show the code. This includes files, which printing needs.
 2. On the viewer, open **Session tools → Files → Offer my printers…** and confirm.
 3. The person at the host agrees to add a printer named **FluxDesk – your computer**.
 4. In any program there, print to that printer.
@@ -32,7 +32,7 @@ A document can have up to 12 pages and 20 MiB. For a longer one, save it as a PD
 
 The other computer can use a USB device that is plugged into yours, such as a scanner, a smart card reader or a license dongle. Your own computer can't use it meanwhile.
 
-1. On the host, turn on **Share → More → USB devices** before you create the invitation.
+1. On the host, turn on **Share → More → USB devices** before you show the code.
 2. On the viewer, open **Session tools → USB devices** and choose **Share** beside the device.
 3. The person at the host chooses **Use it** and then **Attach now**, or runs the command FluxDesk shows.
 

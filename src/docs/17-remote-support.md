@@ -12,18 +12,19 @@
 Send them this, word for word if you like:
 
 1. Open **fluxdeskk.github.io/download** and get FluxDesk.
-2. Open it and choose **Share**.
-3. Turn on **Keyboard and mouse**, then choose **Create invitation**.
-4. Choose **Copy** and send me the link.
-5. A window shows six digits. Read them to me. If I have the same ones, choose **Allow connection**.
+2. Open it and choose **Show code**.
+3. Read me the 12 digits.
+4. Six digits appear. Read them to me too. If I have the same ones, choose **Allow**.
 
-![The Share page with keyboard and mouse control turned on](share-screen-remote-control-settings "What the person you help sees.")
+![A 12-digit code on the screen of the person who needs help](share-code-12-digits "What the person you help sees.")
 
-You paste the link under **Connect** and their screen opens. They watch everything you do and can stop at any moment.
+You type the code under **Connect to a computer** and their screen opens. They watch everything you do and can choose **Stop sharing** at any moment.
+
+![The window on the shared computer with Switch to only watching and Stop sharing](stop-sharing-switch-to-only-watching "While you help, the other person sees who is connected and can stop it.")
 
 ## Show instead of doing
 
-People learn more when they click themselves. Leave control off and use **Sessions → Mark this display**.
+People learn more when they click themselves. Let them select **Only watch** and use **Sessions → Mark this display**.
 
 - **Laser** follows your pointer and fades at once.
 - **Pen** stays for a few seconds, long enough to circle a button.
@@ -36,11 +37,11 @@ People learn more when they click themselves. Leave control off and use **Sessio
 
 On Windows, installers and administrator prompts are out of reach at first. Choose **Sessions → Request administrator access…**. The person agrees and then approves the Windows prompt. This lasts for one session.
 
-To restart the computer, use **Sessions → Power**. After a restart, an invited helper needs a new link.
+To restart the computer, use **Sessions → Power**. After a restart, a helper who came with a code needs a new one.
 
 ## Bring in more helpers
 
-The same link works for up to three more people while the first helper is connected. The host approves the first one, and the others join with the same permission. Everyone sees who is using a display. **Viewers** on the host lists them all and can remove one or take back control.
+The same code works for up to three more people while the first helper is connected. The host approves the first one, and the others join with the same permission. Everyone sees who is using a display. **Viewers** on the host lists them all and can remove one or take back control.
 
 To decide about each person separately, choose **Viewers → Invite viewer** instead. That is possible for up to two people.
 

@@ -10,21 +10,22 @@
 ## Set up the Mac
 
 1. [Install FluxDesk on the Mac](/docs/install-mac/) and open it.
-2. Open **Share**, choose the display and turn on **Keyboard and mouse**.
-3. Allow **Screen Recording** and **Accessibility** when macOS asks. Without Accessibility you see the Mac but can't control it.
-4. Choose **Create invitation** and send the link to your PC, for example in a message to yourself.
+2. On **Home**, select **Use this computer** and choose **Show code**.
+3. The first time, FluxDesk asks you to allow **Screen Recording** and **Accessibility**. Without Accessibility you see the Mac but can't control it.
+
+The Mac now shows a code with 12 digits.
 
 ## Connect from the PC
 
 1. [Install FluxDesk on Windows](/docs/install-windows/) and open it.
-2. Paste the link under **Connect**.
-3. Compare the six digits. On the Mac, check **Always allow this device to connect** if the PC is yours, then choose **Allow connection**.
+2. Type the code under **Connect to a computer** and choose **Connect**.
+3. Compare the six digits. On the Mac, check **Always let this computer in** if the PC is yours, then choose **Allow**.
 
-![The Mac asks to compare six digits, with Always allow this device to connect checked](always-allow-device-unattended-access "Check the box for your own PC. Next time you connect with one click.")
+![The Mac asks to compare six digits, with Always let this computer in checked](always-allow-device-unattended-access "Check the box for your own PC. Next time you connect with one click.")
 
-From now on the Mac is under **Recent computers** on the PC, with a green mark when it is reachable.
+From now on the Mac has a card on **Home** on the PC, marked **Online** when it is reachable.
 
-![A list of recent computers with a Mac mini marked online](recent-computers-online-status "A green mark means the Mac is on, awake and will let you in.")
+![Cards of saved computers with a Mac mini marked online](recent-computers-online-status "Online means the Mac is on, awake and will let you in.")
 
 ## Mac shortcuts on a PC keyboard
 
@@ -44,7 +45,7 @@ Letters come out as you type them, with accents and AltGr, even if the Mac has a
 
 A Retina display has many more pixels than most PC monitors. You can shrink the picture, or make the Mac use a size that fits your window.
 
-- **Displays → Resolution → Match this window** picks the mode that fits best. Someone at the Mac has to allow it, unless you permitted display changes for your PC under **Settings → Allowed devices** there.
+- **Displays → Resolution → Match this window** picks the mode that fits best. Someone at the Mac has to allow it, unless you permitted display changes for your PC there, under **Settings → Access → Change**.
 - **Video settings → Actual pixels** shows every pixel in its real size.
 
 The Mac gets its own resolution back when you disconnect.
@@ -69,7 +70,7 @@ FluxDesk has a [VNC viewer](/docs/vnc-viewer/) too, so you can use both from one
 ## If it doesn't work
 
 - **A black or empty picture.** Allow Screen Recording on the Mac, then quit and reopen FluxDesk there.
-- **You can see but not click.** Allow Accessibility on the Mac, and check that **Keyboard and mouse** was on when you made the link.
-- **The Mac shows as offline.** It is asleep, or FluxDesk is closed there. Under **System Settings → Energy**, stop it from sleeping while it should be reachable.
+- **You can see but not click.** Allow Accessibility on the Mac, and check that **Use this computer** was selected when you showed the code.
+- **The Mac shows as offline.** It is asleep, or FluxDesk is closed there. FluxDesk keeps a Mac awake for your devices while it is plugged in. Check that **Keep this computer awake for them** is on under **Settings → Access**.
 
 More answers are under [troubleshooting](/docs/troubleshooting/).
