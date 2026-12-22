@@ -10,19 +10,45 @@
   <p class="lead">Free for home and work. Install it on both computers.</p>
 </div>
 <div class="wrap">
-  {{release note}}
+  <section class="get" id="get" aria-labelledby="get-title" hidden>
+    <div>
+      <p class="tag" id="get-tag">For this computer</p>
+      <h2 id="get-title"></h2>
+      <div class="actions" id="get-buttons"></div>
+      <p class="stamp" id="get-facts"></p>
+      <p class="stamp" id="get-more"></p>
+      <p class="stamp" id="get-status" role="status"></p>
+    </div>
+    <div class="next" data-system="windows" hidden><h3>Then</h3><ol>
+      <li>Right-click the ZIP file, choose <b>Extract All</b>, and keep the new folder.</li>
+      <li>Open <b>FluxDesk</b> in that folder. There is nothing to install.</li>
+      <li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. The app is not signed by a known publisher yet.</li>
+    </ol></div>
+    <div class="next" data-system="macos" hidden><h3>Then</h3><ol>
+      <li>Open the ZIP file and move <b>FluxDesk</b> to <b>Applications</b>.</li>
+      <li>Open it. macOS stops it once, because Apple has not checked it. Choose <b>Done</b>, then <b>System Settings → Privacy &amp; Security → Open Anyway</b>. This command does the same: {{command xattr -dr com.apple.quarantine /Applications/FluxDesk.app}}</li>
+      <li>To share this Mac, allow <b>Screen Recording</b> and <b>Accessibility</b> when macOS asks.</li>
+    </ol></div>
+    <div class="next" data-system="linux" hidden><h3>Then</h3><ol>
+      <li>Install it from the folder with the download. Flatpak also gets the runtime it needs from Flathub. <div data-chip="x64">{{command flatpak install --user ./<<linux-x64-flatpak>>}}</div><div data-chip="arm64" hidden>{{command flatpak install --user ./<<linux-arm64-flatpak>>}}</div></li>
+      <li>Open <b>FluxDesk</b> from your applications, or run: {{command flatpak run io.github.fluxdeskk.FluxDesk}}</li>
+      <li>To share this computer, sign in to an X11 session. Under Wayland others can only view it.</li>
+    </ol></div>
+  </section>
+  <h2 class="all" id="all">All packages</h2>
+  <p class="note">{{downloads version}}. Not sure? Take <b>Full</b>. <b>Lite</b> is smaller and suits an older computer.</p>
   <div class="platforms">
-    <section class="platform"><p class="tag">Tested the most</p><h2>Windows</h2>
-      <dl><div><dt>Works on</dt><dd>Windows 10 version 2004 or newer, Windows 11</dd></div><div><dt>Processors</dt><dd>x64 and ARM64</dd></div><div><dt>Packages</dt><dd>ZIP to unpack and run, or MSIX</dd></div></dl>
-      {{release windows}}</section>
-    <section class="platform"><p class="tag early">Not tested on a Mac yet</p><h2>macOS</h2>
-      <dl><div><dt>Works on</dt><dd>macOS 13 or newer</dd></div><div><dt>Processors</dt><dd>Apple silicon and Intel</dd></div><div><dt>Packages</dt><dd>ZIP with the app inside</dd></div></dl>
-      {{release macos}}</section>
-    <section class="platform"><p class="tag early">Preview</p><h2>Linux</h2>
-      <dl><div><dt>Works on</dt><dd>X11 desktops. View only on Wayland</dd></div><div><dt>Processors</dt><dd>x86_64 and ARM64</dd></div><div><dt>Packages</dt><dd>Flatpak or tarball</dd></div></dl>
-      {{release linux}}</section>
+    <section class="platform"><p class="tag">Tested the most</p><h3>Windows</h3>
+      <dl><div><dt>Works on</dt><dd>Windows 10 version 2004 or newer, Windows 11</dd></div><div><dt>Package</dt><dd>ZIP to unpack and run</dd></div></dl>
+      {{downloads windows}}</section>
+    <section class="platform"><p class="tag">Tested on Apple silicon</p><h3>macOS</h3>
+      <dl><div><dt>Works on</dt><dd>macOS 13 or newer</dd></div><div><dt>Package</dt><dd>ZIP with the app inside</dd></div></dl>
+      {{downloads macos}}</section>
+    <section class="platform"><p class="tag early">Preview</p><h3>Linux</h3>
+      <dl><div><dt>Works on</dt><dd>X11 desktops. View only on Wayland</dd></div><div><dt>Package</dt><dd>Flatpak. The tarballs are made for Ubuntu 26.04</dd></div></dl>
+      {{downloads linux}}</section>
   </div>
-  <p class="stamp">Every package and its checksum is listed on the <a href="{{repo releases}}">releases page on GitHub</a>.</p>
+  {{downloads data}}
 
   <section class="section"><div class="split">
     <div class="sticky"><h2>Full or Lite?</h2><p>They can connect to each other. Choose Lite for an older or smaller computer.</p></div>
@@ -30,7 +56,7 @@
       <tr><th scope="row">Exact text, control, files, sound</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Hardware video for films and fast motion</th><td>Yes</td><td>No</td></tr>
       <tr><th scope="row">HDR color</th><td>Yes</td><td>No</td></tr>
-      <tr><th scope="row">Windows download</th><td>About 70 MB</td><td>About 25 MB</td></tr>
+      <tr><th scope="row">Windows download</th><td>{{downloads size windows-x64-full}}</td><td>{{downloads size windows-x64-lite}}</td></tr>
     </tbody></table></div>
   </div></section>
 
@@ -52,9 +78,10 @@ bash packaging/mac.sh}}</div>
     <div><h3>{{icon shield}}A warning on first start</h3><p>The packages are not signed by a known publisher yet, so Windows or macOS may warn you.</p></div>
   </div></section>
 
-  <section class="group split"><div class="sticky"><h2>Check your download</h2><p>The result should match the SHA-256 checksum on the releases page.</p></div><div class="stack">
-    <div><h3 style="margin-bottom:12px">Windows</h3>{{command Get-FileHash .\FluxDesk-win64.zip}}</div>
+  <section class="group split" id="checksums"><div class="sticky"><h2>Check your download</h2><p>The command shows the SHA-256 checksum of the file. It should be the one in this list.</p></div><div class="stack">
+    <div><h3 style="margin-bottom:12px">Windows</h3>{{command Get-FileHash .\<<windows-x64-full>>}}</div>
     <div><h3 style="margin-bottom:12px">macOS and Linux</h3>{{command shasum -a 256 FluxDesk-*}}</div>
+    <div class="table sums" tabindex="0" role="region" aria-label="Checksums of all packages"><table><thead><tr><th scope="col">Package</th><th scope="col">SHA-256</th></tr></thead><tbody>{{downloads checksums}}</tbody></table></div>
   </div></section>
 
   <section class="group"><div class="cards">

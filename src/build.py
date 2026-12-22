@@ -6,16 +6,17 @@
                                    Download page links straight to its files
 
 Pages live in src/pages. Each starts with its settings as JSON, then a line of
-dashes, then HTML. The guides come from the FluxDesk repository beside this one.
+dashes, then HTML. The guides come from the FluxDesk repository beside this one,
+or from the folder in the environment variable FLUXDESK.
 """
-import hashlib, html, json, re, shutil, sys
+import hashlib, html, json, os, re, shutil, sys
 from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
-APP = ROOT.parent / "fluxdesk"
+APP = Path(os.environ.get("FLUXDESK") or ROOT.parent / "fluxdesk")
 SITE = json.loads((SRC / "site.json").read_text(encoding="utf8"))
 BASE = SITE["base"].rstrip("/") + "/"
 PREFIX = re.sub(r"^https?://[^/]+", "", BASE)
@@ -23,7 +24,13 @@ IMAGES = json.loads((SRC / "images.json").read_text(encoding="utf8"))
 REPO = SITE["repository"]
 DATES = SRC / "dates.json"
 RELEASE = SRC / "release.json"
-SYSTEMS = {"windows": ("Windows", ("win", ".msix")), "macos": ("macOS", ("mac",)), "linux": ("Linux", ("linux", ".flatpak"))}
+API = REPO.replace("https://github.com/", "https://api.github.com/repos/") + "/releases/latest"
+PACKAGES = json.loads((SRC / "packages.json").read_text(encoding="utf8"))
+PROCESSORS = {"windows": [("x64", "Intel or AMD"), ("arm64", "ARM, such as Snapdragon")],
+              "macos": [("arm64", "Apple silicon, M1 or newer"), ("x64", "Intel")],
+              "linux": [("x64", "Intel or AMD"), ("arm64", "ARM")]}
+EDITIONS = {False: {"full": "Full", "lite": "Lite"},
+            True: {"flatpak": "Flatpak, for any distribution", "full": "Tarball, Full", "lite": "Tarball, Lite"}}
 
 
 def fingerprint(source, name):
@@ -64,34 +71,55 @@ def picture(name, alt, sizes, *flags):
 
 
 def fetch_release():
-    """Keep what GitHub says about the newest release. Files that are not published cannot be linked."""
+    """Keep what GitHub says about the newest release. It must have every package under the name the app and this site look for."""
     import urllib.request
-    url = REPO.replace("https://github.com/", "https://api.github.com/repos/") + "/releases/latest"
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "website-build"}), timeout=30) as reply:
+    shared = APP / "packaging/release-packages.json"
+    if shared.is_file() and json.loads(shared.read_text(encoding="utf8"))["packages"] != PACKAGES:
+        sys.exit("src/packages.json differs from packaging/release-packages.json in the FluxDesk repository.")
+    with urllib.request.urlopen(urllib.request.Request(API, headers={"User-Agent": "website-build"}), timeout=30) as reply:
         data = json.load(reply)
-    files = [{"name": item["name"], "url": item["browser_download_url"], "bytes": item["size"]} for item in data["assets"]]
-    RELEASE.write_text(json.dumps({"version": data["tag_name"].lstrip("v"), "page": data["html_url"], "files": files}, indent=1) + "\n", encoding="utf8", newline="\n")
-    print("Release", data["tag_name"], "with", len(files), "files")
+    version, assets, found, missing = data["tag_name"].removeprefix("v"), {item["name"]: item for item in data["assets"]}, {}, []
+    for key, names in PACKAGES.items():
+        item = next((assets[name] for name in (one.replace("{version}", version) for one in names) if name in assets), None)
+        digest = re.fullmatch(r"sha256:([0-9a-f]{64})", (item or {}).get("digest") or "")
+        if digest:
+            found[key] = {"name": item["name"], "bytes": item["size"], "sha256": digest[1]}
+        else:
+            missing.append(key)
+    if missing:
+        sys.exit(f"Release {version} has no package for {', '.join(missing)}. The site stays as it is.")
+    RELEASE.write_text(json.dumps({"version": version, "date": data["published_at"][:10], "packages": found}, indent=1) + "\n", encoding="utf8", newline="\n")
+    print("Release", version, "with", len(found), "packages")
 
 
-def release(part):
-    """The Download page before and after a release exists."""
-    data = json.loads(RELEASE.read_text(encoding="utf8")) if RELEASE.exists() else None
-    if part == "note":
-        if data:
-            return f'<p class="note" style="margin-bottom:36px"><b>Version {data["version"]}</b> is the newest release. <a href="{data["page"]}">See what changed</a>.</p>'
-        return ('<p class="note" data-nosnippet style="margin-bottom:36px"><b>Version 1.0.0 is being prepared.</b> It will appear on the '
-                f'<a href="{REPO}/releases">releases page</a>. Until then you can <a href="#build">build it yourself</a>, or '
-                f'<a href="{REPO}/releases.atom">follow new releases</a> in a feed reader.</p>')
-    label, words = SYSTEMS[part]
-    files = [file for file in data["files"] if any(word in file["name"].lower() for word in words) and
-             not re.search(r"sha256|repo\.tar|source|team-server|unsigned|symbols", file["name"])] if data else []
-    if not files:
-        return f'<a class="btn quiet" href="{REPO}/releases">{label} releases on GitHub{icon("out")}</a>'
-    files.sort(key=lambda file: ("lite" in file["name"].lower(), "arm64" in file["name"].lower() or "aarch64" in file["name"].lower(), not file["name"].endswith((".zip", ".flatpak")), file["name"]))
-    size = lambda file: f'{file["bytes"] / 1048576:.0f} MB'
-    rest = "".join(f'<a href="{file["url"]}">{file["name"]}<small>{size(file)}</small></a>' for file in files[1:])
-    return f'<div class="files"><a class="btn" href="{files[0]["url"]}">{icon("down")}Download for {label}</a><a href="{files[0]["url"]}">{files[0]["name"]}<small>{size(files[0])}</small></a>{rest}</div>'
+def downloads(part):
+    """The Download page. site.js picks the package for the visitor's computer and looks for a newer release."""
+    data = json.loads(RELEASE.read_text(encoding="utf8"))
+    word, _, key = part.partition(" ")
+    link = lambda key: f'{REPO}/releases/download/v{data["version"]}/{data["packages"][key]["name"]}'
+    size = lambda key: f'{data["packages"][key]["bytes"] / 1e6:.0f} MB'
+    day = lambda: f'{date.fromisoformat(data["date"]):%-d %B %Y}' if sys.platform != "win32" else f'{date.fromisoformat(data["date"]):%#d %B %Y}'
+    if word == "version":
+        return f'Version <span data-version>{data["version"]}</span>, <span data-date>{day()}</span>'
+    if word == "size":
+        return f'<span data-size="{key}">{size(key)}</span>'
+    if word == "name":
+        return f'<span data-name="{key}">{data["packages"][key]["name"]}</span>'
+    if word == "data":
+        known = {"version": data["version"], "date": data["date"], "api": API, "files": f"{REPO}/releases/download/v",
+                 "names": PACKAGES, "packages": data["packages"]}
+        words = json.dumps(known, separators=(",", ":")).replace("</", "<\\/")
+        return f'<script type="application/json" id="packages">{words}</script>'
+    if word == "checksums":
+        return "".join(f'<tr><th scope="row" data-name="{key}">{data["packages"][key]["name"]}</th><td><code data-sum="{key}">{data["packages"][key]["sha256"]}</code></td></tr>' for key in PACKAGES)
+    rows = []
+    for processor, label in PROCESSORS[word]:
+        rows.append(f"<p>{label}</p>")
+        for key in PACKAGES:
+            system, chip, edition = key.split("-")
+            if (system, chip) == (word, processor):
+                rows.append(f'<a data-package="{key}" href="{link(key)}">{EDITIONS[system == "linux"][edition]}<small data-size="{key}">{size(key)}</small></a>')
+    return f'<div class="files">{"".join(rows)}</div>'
 
 
 def expand(text, page):
@@ -107,10 +135,12 @@ def expand(text, page):
             return PREFIX + rest.lstrip("/")
         if word == "repo":
             return REPO + ("/" + rest if rest else "")
-        if word == "release":
-            return release(rest)
+        if word == "downloads":
+            return downloads(rest)
         if word == "command":
-            return (f'<div class="command"><pre tabindex="0"><code>{html.escape(rest)}</code></pre><button type="button" aria-label="Copy" '
+            # <<windows-x64-full>> stands for the file name of a package.
+            words = re.sub(r"&lt;&lt;(.+?)&gt;&gt;", lambda found: downloads("name " + found[1]), html.escape(rest))
+            return (f'<div class="command"><pre tabindex="0"><code>{words}</code></pre><button type="button" aria-label="Copy" '
                     f'data-copy="{ICONS}#copy" data-done="{ICONS}#check">{icon("copy")}</button></div>')
         if word == "bars":
             name, before, worst, now, slowest = [part.strip() for part in rest.split("|")]

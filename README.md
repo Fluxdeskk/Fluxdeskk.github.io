@@ -29,7 +29,11 @@ The build stops if a link, picture, title or description is broken or missing. I
 python src/build.py --release
 ```
 
-This reads the newest release from GitHub, so the Download page links straight to its files.
+This reads the newest release from GitHub into `src/release.json`. It stops if a package of `src/packages.json` is missing, which has the same names as `packaging/release-packages.json` in the FluxDesk repository.
+
+The Download page links straight to the files. `src/site.js` picks the package for the visitor's system and processor, and asks where a browser hides the processor of a Mac. It also looks for a newer release than the one the page was built with, so a new release is offered at once. The same goes for a version that is published again with other files, and while there is no release at all, the page says so instead of linking to nothing. Build and publish the site anyway, for visitors without JavaScript and for the guides.
+
+The guides come from the checkout beside this one. To publish those of a release and not of work in progress, build with the environment variable `FLUXDESK` set to a folder with that version.
 
 ## License
 
