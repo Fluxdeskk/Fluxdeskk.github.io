@@ -24,13 +24,13 @@
   },
   "macos-arm64-full": {
    "name": "FluxDesk-1.0.0-mac-arm64-local.zip",
-   "bytes": 0,
-   "sha256": ""
+   "bytes": 75989402,
+   "sha256": "b1b0affbc922a1cb167076c306eb1e45a0b706a5a3fe2b7e6763d6019f9e3136"
   },
   "macos-arm64-lite": {
    "name": "FluxDesk-1.0.0-lite-mac-arm64-local.zip",
-   "bytes": 0,
-   "sha256": ""
+   "bytes": 60884391,
+   "sha256": "a22ad0339cd98305ce55674b5a40b8363bad58f8a39f316bee8a4c901772d250"
   },
   "macos-x64-full": {
    "name": "FluxDesk-1.0.0-mac-x86_64-local.zip",
