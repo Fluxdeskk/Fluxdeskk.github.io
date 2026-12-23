@@ -2,6 +2,8 @@
 
     python src/build.py            write the pages
     python src/build.py --serve    write them, then open http://localhost:8000/
+    python src/build.py --release --partial  the same while packages of it are still
+                                   being built. The page says that they follow.
     python src/build.py --release  read the newest GitHub release first, so the
                                    Download page links straight to its files
 
@@ -104,10 +106,12 @@ def fetch_release():
             found[key] = {"name": item["name"], "bytes": item["size"], "sha256": digest[1]}
         else:
             missing.append(key)
-    if missing:
+    if missing and "--partial" not in sys.argv:
         sys.exit(f"Release {version} has no package for {', '.join(missing)}. The site stays as it is.")
+    # Without bytes it has a name but no link yet. site.js adds the link once the release is complete.
+    found = {key: found.get(key) or {"name": PACKAGES[key][-1].replace("{version}", version), "bytes": 0, "sha256": ""} for key in PACKAGES}
     RELEASE.write_text(json.dumps({"version": version, "date": data["published_at"][:10], "packages": found}, indent=1) + "\n", encoding="utf8", newline="\n")
-    print("Release", version, "with", len(found), "packages")
+    print("Release", version, "with", len(found) - len(missing), "packages, to follow:", ", ".join(missing) or "none")
 
 
 def downloads(part):
@@ -115,7 +119,7 @@ def downloads(part):
     data = json.loads(RELEASE.read_text(encoding="utf8"))
     word, _, key = part.partition(" ")
     link = lambda key: f'{REPO}/releases/download/v{data["version"]}/{data["packages"][key]["name"]}'
-    size = lambda key: f'{data["packages"][key]["bytes"] / 1e6:.0f} MB'
+    size = lambda key: f'{data["packages"][key]["bytes"] / 1e6:.0f} MB' if data["packages"][key]["bytes"] else "follows shortly"
     day = lambda: f'{date.fromisoformat(data["date"]):%-d %B %Y}' if sys.platform != "win32" else f'{date.fromisoformat(data["date"]):%#d %B %Y}'
     if word == "version":
         return f'Version <span data-version>{data["version"]}</span>, <span data-date>{day()}</span>'
@@ -129,14 +133,15 @@ def downloads(part):
         words = json.dumps(known, separators=(",", ":")).replace("</", "<\\/")
         return f'<script type="application/json" id="packages">{words}</script>'
     if word == "checksums":
-        return "".join(f'<tr><th scope="row" data-name="{key}">{data["packages"][key]["name"]}</th><td><code data-sum="{key}">{data["packages"][key]["sha256"]}</code></td></tr>' for key in PACKAGES)
+        return "".join(f'<tr><th scope="row" data-name="{key}">{data["packages"][key]["name"]}</th><td><code data-sum="{key}">{data["packages"][key]["sha256"] or "follows shortly"}</code></td></tr>' for key in PACKAGES)
     rows = []
     for processor, label in PROCESSORS[word]:
         rows.append(f"<p>{label}</p>")
         for key in PACKAGES:
             system, chip, edition = key.split("-")
             if (system, chip) == (word, processor):
-                rows.append(f'<a data-package="{key}" href="{link(key)}">{EDITIONS[system == "linux"][edition]}<small data-size="{key}">{size(key)}</small></a>')
+                there = f' href="{link(key)}"' if data["packages"][key]["bytes"] else ""
+                rows.append(f'<a data-package="{key}"{there}>{EDITIONS[system == "linux"][edition]}<small data-size="{key}">{size(key)}</small></a>')
     return f'<div class="files">{"".join(rows)}</div>'
 
 
@@ -492,6 +497,7 @@ def check(pages):
             label = re.sub(r"<[^>]+>", "", anchor[2]).strip() or re.search(r'alt="[^"]+"', anchor[2]) or "aria-label" in anchor[1]
             if not label: say(f"link without text: {anchor[0][:90]}")
             href = re.search(r'href="([^"]*)"', anchor[1])
+            if not href and 'data-package="' in anchor[1] and "follows shortly" in anchor[2]: continue # See fetch_release().
             if not href: say(f"link without href: {anchor[0][:90]}"); continue
             link, _, part = html.unescape(href[1]).partition("#")
             if link.startswith(("http", "mailto:")): continue

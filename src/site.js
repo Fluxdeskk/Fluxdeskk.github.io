@@ -82,11 +82,12 @@ if (starts.length) computer().then(({ system, chip }) => {
 const panel = document.getElementById("get");
 if (panel) {
   const data = JSON.parse(document.getElementById("packages").textContent);
-  const at = id => document.getElementById(id), size = key => `${Math.round(data.packages[key].bytes / 1e6)} MB`;
+  const at = id => document.getElementById(id), size = key => data.packages[key].bytes ? `${Math.round(data.packages[key].bytes / 1e6)} MB` : "follows shortly";
   const file = key => `${data.files}${data.version}/${data.packages[key].name}`;
   const link = (key, text, style) => {
     const one = document.createElement("a");
-    one.href = file(key); one.textContent = text; one.dataset.package = key;
+    if (data.packages[key].bytes) one.href = file(key);
+    one.textContent = text; one.dataset.package = key;
     if (style) one.className = style;
     return one;
   };
@@ -149,6 +150,14 @@ if (panel) {
     for (const one of panel.querySelectorAll("[data-chip]")) one.hidden = one.dataset.chip !== chip;
     const key = `${system}-${chip}-${best}`, button = link(key, `Download for ${systems[system]}`, "btn");
     at("get-title").textContent = `${systems[system]}, ${chips[system][chip]}`;
+    if (!button.href) {
+      // The rest of this release is out already.
+      at("get-buttons").replaceChildren(); at("get-status").textContent = "";
+      at("get-facts").textContent = `Version ${data.version} for this computer follows shortly. Please open this page again in a little while.`;
+      at("get-more").replaceChildren("Another computer? ", Object.assign(document.createElement("a"), { href: "#all", textContent: "All packages" }));
+      for (const steps of panel.querySelectorAll(".next")) steps.hidden = true;
+      return;
+    }
     at("get-buttons").replaceChildren(button);
     at("get-facts").replaceChildren(`Version ${data.version}, ${size(key)}. `, system === "linux" ? link(`linux-${chip}-full`, "Tarball for Ubuntu 26.04") : link(`${system}-${chip}-lite`, `Smaller Lite edition, ${size(`${system}-${chip}-lite`)}`));
     at("get-more").replaceChildren("Another computer? ", link(`${system}-${other}-${best}`, `${systems[system]} with ${chips[system][other]}`), " or ", Object.assign(document.createElement("a"), { href: "#all", textContent: "all packages" }), ".");
@@ -160,7 +169,7 @@ if (panel) {
   found.then(one => { show(one); late = () => show(one); });
   // The panel is there at once. Only a download that starts by itself waits a moment for the newest version.
   if (wanted) Promise.all([found, Promise.race([checked, new Promise(done => setTimeout(done, 2000))])]).then(([one]) => {
-    if (!one.chip || data.gone) return;
+    if (!one.chip || data.gone || !at("get-buttons").firstElementChild?.href) return;
     at("get-status").textContent = "Your download starts now. If it does not, use the button above.";
     location.assign(at("get-buttons").firstElementChild.href);
   });
