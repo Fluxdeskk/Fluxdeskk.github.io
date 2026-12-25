@@ -1,76 +1,76 @@
 {
- "version": "1.0.0",
- "date": "2026-12-23",
+ "version": "1.0.1",
+ "date": "2026-12-25",
  "packages": {
   "windows-x64-full": {
    "name": "FluxDesk-win64.zip",
-   "bytes": 81512131,
-   "sha256": "33eebc040c0d1f3e89571fd0294db3e1091ebc839cac2a14ae64e6b9a546e886"
+   "bytes": 82440553,
+   "sha256": "ffd16f62e26e975dcb9b351782a83df08ea60ebd7f4356d04bac9f9cd650a721"
   },
   "windows-x64-lite": {
    "name": "FluxDesk-Lite-win64.zip",
-   "bytes": 34245359,
-   "sha256": "8bd775c6f98228ccfccedbe173250f853118f62ce0855da724cc37102d891fa2"
+   "bytes": 35179331,
+   "sha256": "29d5feb665cc7bcbd35080edf520ab05725d81d561b7b2d329e86ca6a52b0768"
   },
   "windows-arm64-full": {
    "name": "FluxDesk-win-arm64.zip",
-   "bytes": 63337203,
-   "sha256": "075d73105310f571224db57af040485921445e61f8a0a4bc67744aae4665cefc"
+   "bytes": 64199066,
+   "sha256": "0b75b86df0953f1d27fba09bd54b1564de6fd2cd901e1a5f376aad677509f39a"
   },
   "windows-arm64-lite": {
    "name": "FluxDesk-Lite-win-arm64.zip",
-   "bytes": 31872253,
-   "sha256": "689d7b2f45e43406e2943dccc09dd3cbe00f50d7b7af19f276f8909deb138f4c"
+   "bytes": 32730244,
+   "sha256": "4b7af24c304010a718bbb866be850447836e49860976fc140f4060679b3cac35"
   },
   "macos-arm64-full": {
-   "name": "FluxDesk-1.0.0-mac-arm64-local.zip",
-   "bytes": 75989402,
-   "sha256": "b1b0affbc922a1cb167076c306eb1e45a0b706a5a3fe2b7e6763d6019f9e3136"
+   "name": "FluxDesk-1.0.1-mac-arm64-local.zip",
+   "bytes": 76755913,
+   "sha256": "8c98590d839ad005866113b6581b46d53bd29c36baf3ea39fe372a8debda1ae0"
   },
   "macos-arm64-lite": {
-   "name": "FluxDesk-1.0.0-lite-mac-arm64-local.zip",
-   "bytes": 60884391,
-   "sha256": "a22ad0339cd98305ce55674b5a40b8363bad58f8a39f316bee8a4c901772d250"
+   "name": "FluxDesk-1.0.1-lite-mac-arm64-local.zip",
+   "bytes": 61649451,
+   "sha256": "2b78e0d612c903cbff014a5e893caf10380f85d44d9a42419d96662bbf4c0a90"
   },
   "macos-x64-full": {
-   "name": "FluxDesk-1.0.0-mac-x86_64-local.zip",
-   "bytes": 64117939,
-   "sha256": "a8b48c6d2e7f487f7f16f1150726eb3b438f5e0c489378efaaef3e4241d8bf37"
+   "name": "FluxDesk-1.0.1-mac-x86_64-local.zip",
+   "bytes": 64924076,
+   "sha256": "192c608f0bb0a365306e0eaf6786e7a846794c21f8b4ce19fe8751ecb113011c"
   },
   "macos-x64-lite": {
-   "name": "FluxDesk-1.0.0-lite-mac-x86_64-local.zip",
-   "bytes": 61564092,
-   "sha256": "6ac73513ca79c834025a8cb4438006bd725fccbc7b94b77f57f65ae47f447ed7"
+   "name": "FluxDesk-1.0.1-lite-mac-x86_64-local.zip",
+   "bytes": 62371310,
+   "sha256": "7f09103e6dc46d18636014d2e23099ded8bc8ff8e0fe95412bbc9360d22a41b2"
   },
   "linux-x64-flatpak": {
-   "name": "FluxDesk-1.0.0-linux-x86_64.flatpak",
-   "bytes": 16689232,
-   "sha256": "d52b3c45892e0871701165e92c2017c75dd6c8f10d1757d66f19ab13c4c48894"
+   "name": "FluxDesk-1.0.1-linux-x86_64.flatpak",
+   "bytes": 17175880,
+   "sha256": "b12add63b2f3d8f1bd7abddc2d3a6dee57847b23a51bac6ff8ebf76844079c99"
   },
   "linux-x64-full": {
-   "name": "FluxDesk-1.0.0-full-linux-x86_64.tar.gz",
-   "bytes": 19827332,
-   "sha256": "222ff382e7be8a088b741bcd684bd078c68f1ea46fdb1f736fe64aa9fd352391"
+   "name": "FluxDesk-1.0.1-full-linux-x86_64.tar.gz",
+   "bytes": 20732400,
+   "sha256": "aaaced39f95c234c0ca97c85101525ec48688c597e3ae089cfe07021a5df718b"
   },
   "linux-x64-lite": {
-   "name": "FluxDesk-1.0.0-lite-linux-x86_64.tar.gz",
-   "bytes": 19788882,
-   "sha256": "72637b197c7dd46cd2b272e0ce919bb64ac64708975624713150a5f3ce063bbf"
+   "name": "FluxDesk-1.0.1-lite-linux-x86_64.tar.gz",
+   "bytes": 20701652,
+   "sha256": "349b9db3c44e90c0a5264705c63bb3a01613be49d63d9419493737586a3b5459"
   },
   "linux-arm64-flatpak": {
-   "name": "FluxDesk-1.0.0-linux-aarch64.flatpak",
-   "bytes": 15728808,
-   "sha256": "328393ec3fce64d4e9c245c39a2db9d5ebc1c5d4dd22225eb936d92b6e749ff5"
+   "name": "FluxDesk-1.0.1-linux-aarch64.flatpak",
+   "bytes": 16161568,
+   "sha256": "c2e73b6be0f03551152a67072408134470db8c387126f24fcecbd7c81ebd2cdd"
   },
   "linux-arm64-full": {
-   "name": "FluxDesk-1.0.0-full-linux-aarch64.tar.gz",
-   "bytes": 18932649,
-   "sha256": "d977ec0eebe581133eff547c7ed12ae17921310751509f4a531468d0652251df"
+   "name": "FluxDesk-1.0.1-full-linux-aarch64.tar.gz",
+   "bytes": 19781395,
+   "sha256": "505c08f5158e7e685d699f7086a86929b2bf02826ab779187fe764d47c83323d"
   },
   "linux-arm64-lite": {
-   "name": "FluxDesk-1.0.0-lite-linux-aarch64.tar.gz",
-   "bytes": 18899947,
-   "sha256": "6ef272da576188d009f09bc9606f2e49ba6888b5f900d990b05d73094ab0bddf"
+   "name": "FluxDesk-1.0.1-lite-linux-aarch64.tar.gz",
+   "bytes": 19748646,
+   "sha256": "4c711f6ebad867c426b397322a2f85f5bdab94317e474be0e70c0c0ee989981e"
   }
  }
 }

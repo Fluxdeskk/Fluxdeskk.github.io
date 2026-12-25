@@ -40,6 +40,10 @@ If the displays are in the wrong order, open **Displays → Arrange displays…*
 
 ![Arrange displays: two displays that can be dragged to their place](arrange-remote-displays "Drag the displays to where they stand. Here, a virtual screen sits to the right.")
 
+## Put several computers side by side
+
+Connected to more than one computer? Open **Sessions → Arrange all screens…** and drag the screens of all of them to where you want them. In full screen, the pointer then goes from one to the next at the edge where they meet, also from one computer to another, and the keyboard goes along. New in 1.0.1.
+
 ## Change the resolution of the other computer
 
 A 4K display in a small window is hard to read. Open **Displays → Resolution** and choose a mode, or **Match this window** for the one that fits best.

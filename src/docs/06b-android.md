@@ -9,7 +9,7 @@
 ---
 > **The app is new.** It comes as an APK file with the FluxDesk release and isn't in the Play Store. It passes its tests on a computer but hasn't been tested on a real phone yet, so [tell us](https://github.com/Fluxdeskk/FluxDesk/issues) how it runs on yours.
 
-The app connects to your computers. It doesn't share the screen of the phone. It needs Android 9 or newer, and FluxDesk 1.0.0 on the computer. There is no app for iPhone and iPad yet.
+The app connects to your computers. It doesn't share the screen of the phone. It needs Android 9 or newer, and FluxDesk 1.0.0 or later on the computer. There is no app for iPhone and iPad yet.
 
 ## Install it
 

@@ -48,7 +48,7 @@ Windows doesn't let ordinary apps touch the lock screen or its administrator pro
 
 ## Move files between the two
 
-Drag a file from Finder onto the PC's desktop or into an open folder there, and it lands in that place. You can also copy it in Finder and paste it over the PC's window. In the other direction, choose **Send file** on the PC, and it arrives in **Downloads → FluxDesk** on the Mac. [File transfer](/docs/file-transfer/) covers folders and shared drives.
+Drag a file from Finder onto the PC's desktop or into an open folder there, and it lands in that place. You can also copy it in Finder and paste it over the PC's window. In the other direction, drag it out of the PC's window onto your Mac, or choose **Send file** on the PC, and it arrives in **Downloads → FluxDesk** on the Mac. [File transfer](/docs/file-transfer/) covers folders and shared drives.
 
 ## Give a small MacBook more room
 

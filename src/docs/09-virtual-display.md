@@ -21,7 +21,7 @@ With control, nobody has to confirm it at the other computer, so it also works w
 
 ![Two session windows side by side: the original display and a new virtual screen with a code editor](virtual-second-monitor-remote-desktop "The original display on the left, the new virtual screen on the right.")
 
-A session can have up to four. Each opens to the right of the last at 1920 × 1080. Remove one under **Displays**. When you disconnect, all of them go away and the windows on them move back.
+A session can have up to four. Each opens to the right of the last, in a size that fits your monitor. Remove one under **Displays**, and the windows on it move to the main display. When you disconnect, all of them go away in the same way.
 
 ## A headless Mac mini, PC or server
 
@@ -37,9 +37,9 @@ Set up [unattended access](/docs/unattended-access/) while a monitor is still co
 
 | System | Needs | Size |
 |---|---|---|
-| Windows 10 and 11 | The signed driver that comes with FluxDesk, installed at first use | 1920 × 1080, or smaller if the driver refuses |
-| macOS | Screen Recording permission | 1920 × 1080 |
-| Linux, X11 | RandR 1.5 and room for a larger desktop | 1920 × 1080 |
+| Windows 10 and 11 | The signed driver that comes with FluxDesk, installed at first use | Fits your monitor, or 1920 × 1080 if the driver lacks that size |
+| macOS | Screen Recording permission | Fits your monitor |
+| Linux, X11 | RandR 1.5 and room for a larger desktop | Fits your monitor |
 | Linux, Wayland | A screen picker that offers a virtual monitor. View only | Your desktop decides |
 
 ## If it doesn't open

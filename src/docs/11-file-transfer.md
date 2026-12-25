@@ -13,12 +13,15 @@ Files are on when you select **Use this computer** before you show the code. The
 
 ## Drag and drop
 
-Drag files or folders from your computer onto the remote window. Up to 96 at once are sent one after another.
-
-- **On a Windows host** they land where you drop them: on the desktop, in an open folder window or on a folder icon. This needs keyboard and mouse control.
-- **On a Mac or Linux host**, or where a place can't be used, they go to **Downloads → FluxDesk**.
+Drag files or folders from your computer onto the remote window, up to 96 at once. They land where you drop them: on the desktop, in an open folder window or on a folder icon. This works in Explorer on Windows, in the Finder on a Mac, and on Linux with X11 on the desktop and in Files. It needs keyboard and mouse control. Where a place can't be used, files go to **Downloads → FluxDesk**.
 
 The session tells you where a file went.
+
+## Drag files out of a session
+
+It works in the other direction too. Drag a file or folder in the remote picture out of its window and drop it on your own desktop, in a folder, or in the window of another session. The original stays where it is. In full screen, hold it against the edge of the screen for a moment and let go there.
+
+This is new in 1.0.1. Both computers need that version, and the session needs keyboard and mouse control.
 
 ## Copy and paste
 
@@ -46,12 +49,12 @@ It opens there as a network drive in File Explorer, Finder or the Linux file man
 
 | | |
 |---|---|
-| One file | Up to 1 GiB |
-| One folder as a single transfer | Up to 128 MiB and 2,048 entries |
+| One file | Up to 1 TiB. With 1.0.0 on one side, 1 GiB |
+| One folder | As many files as it has. With 1.0.0 on one side, 128 MiB and 2,048 entries |
 | Files in one drop | 96 |
 | Existing files | Never replaced. The copy gets a number, as in `report (1).txt` |
 
-For anything bigger, use a shared folder, or an external drive if you can wait for the post.
+If one computer still has 1.0.0, use a shared folder for anything bigger.
 
 ## If the connection breaks
 

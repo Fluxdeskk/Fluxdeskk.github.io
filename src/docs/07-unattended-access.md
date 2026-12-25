@@ -44,7 +44,7 @@ Open **Settings → Access**, and choose **Set up…** beside **Startup and sign
 
 ## 4. Connect
 
-On your device, open **Home** and choose **Connect** on the card of the computer. A filled mark with **Online** means it is there and will let you in. If it restarts or loses its connection during a session, the viewer keeps trying for 15 minutes and opens the session again by itself.
+On your device, open **Home** and choose **Connect** on the card of the computer. A filled mark with **Online** means it is there and will let you in. If it restarts or loses its connection during a session, the viewer keeps trying for 15 minutes and opens the session again by itself. If your own device restarts, the sessions you had open come back when FluxDesk starts.
 
 ![Cards for saved computers with online and offline marks](recent-computers-online-status "Online, offline, or no access any more: you see it before you click.")
 

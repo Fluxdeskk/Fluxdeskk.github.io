@@ -52,7 +52,7 @@ The Mac gets its own resolution back when you disconnect.
 
 ## A Mac mini without a monitor
 
-This works, and the picture doesn't have to stay at the size macOS chooses for it. [Add a virtual screen](/docs/virtual-display/) and FluxDesk opens one at 1920 × 1080 in its own window. You don't need a dummy plug.
+This works, and the picture doesn't have to stay at the size macOS chooses for it. [Add a virtual screen](/docs/virtual-display/) and FluxDesk opens one in the size of your monitor, in its own window. You don't need a dummy plug.
 
 ## Is Screen Sharing enough?
 
